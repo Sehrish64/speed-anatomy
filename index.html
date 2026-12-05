@@ -48,6 +48,14 @@
       <p class="hero-drag-hint">Ungli se pakar kar ghumao</p>
     </div>
     <button type="button" id="heroPlayBtn" class="bone-btn bone-btn-hero"><svg class="bone-shape" viewBox="0 0 360 100" preserveAspectRatio="none" aria-hidden="true"><g fill="#ff3b30"><circle cx="36" cy="31" r="24"/><circle cx="36" cy="69" r="24"/><circle cx="324" cy="31" r="24"/><circle cx="324" cy="69" r="24"/><rect x="36" y="27" width="288" height="46"/></g></svg><span class="bone-txt">Play <span class="arr">→</span></span></button>
+    <button type="button" id="kbcBtn" class="kbc-entry">
+      <span class="kbc-entry-badge">KBC</span>
+      <span class="kbc-entry-main">
+        <span class="kbc-entry-title">KBC Quiz</span>
+        <span class="kbc-entry-sub">10 sawal · 4 options · 50:50 lifeline</span>
+      </span>
+      <span class="sc-chev">›</span>
+    </button>
     <button type="button" id="botdBtn" class="botd-btn">Aaj ki Haddi: <b id="botdName"></b></button>
     <p class="hero-free">Bilkul free · koi account nahi</p>
   </section>
@@ -320,13 +328,63 @@
       Diagram: Wikimedia Commons, public domain<br>
       100% free · Koi account nahi · Progress isi phone/browser mein save hoti hai
       <br><button id="resetBtn" type="button">Progress reset karo</button>
+      <span class="contact-line">Rabta: <a href="mailto:contact@sehrishcreatespk.com">contact@sehrishcreatespk.com</a></span>
     </footer>
   </main>
 </div>
+
+  <!-- ================= KBC QUIZ (overlay — quiz.js chalata hai) ================= -->
+  <div class="kbc-overlay" id="kbcOverlay" hidden role="dialog" aria-label="KBC Quiz">
+    <div class="kbc-wrap">
+      <div class="kbc-topbar">
+        <span class="kbc-logo">KBC <em>Quiz</em></span>
+        <button type="button" id="kbcClose" class="kbc-close" aria-label="Quiz band karo">✕</button>
+      </div>
+
+      <div class="kbc-screen" id="kbcStart">
+        <h2 class="kbc-title">Kaun Banega<br><em>Crorepati?</em></h2>
+        <p class="kbc-sub">Khopri edition! <b>10 sawal</b>, har sawal par <b>4 options</b>. Ek ghalti — khel khatam. Aur ek hi lifeline hai: <b>50:50</b>.</p>
+        <div class="kbc-best">Best score: <b id="kbcBest">0 XP</b></div>
+        <button type="button" id="kbcStartBtn" class="bone-btn kbc-start-btn"><svg class="bone-shape" viewBox="0 0 360 100" preserveAspectRatio="none" aria-hidden="true"><g fill="#ff3b30"><circle cx="36" cy="31" r="24"/><circle cx="36" cy="69" r="24"/><circle cx="324" cy="31" r="24"/><circle cx="324" cy="69" r="24"/><rect x="36" y="27" width="288" height="46"/></g></svg><span class="bone-txt">Khel Shuru →</span></button>
+        <p class="kbc-rules">Sawal 5 = safe level ◆ — wahan tak pohanch jao to <b>110 XP</b> pakke, phir galti ho bhi jaye.</p>
+      </div>
+
+      <div class="kbc-screen" id="kbcPlay" hidden>
+        <div class="kbc-hud">
+          <span class="kbc-qnum" id="kbcQNum">Sawal 1 / 10</span>
+          <span class="kbc-score" id="kbcScore">0 XP</span>
+        </div>
+        <div class="kbc-body">
+          <div class="kbc-main">
+            <div class="kbc-stage-slot" id="kbcStageSlot"></div>
+            <p class="kbc-question" id="kbcQuestion"></p>
+            <div class="kbc-options" id="kbcOptions"></div>
+            <div class="kbc-actions">
+              <button type="button" id="kbcLifeline" class="kbc-life">50 : 50 Lifeline</button>
+              <button type="button" id="kbcQuit" class="kbc-quit">Ruk jao — XP le lo</button>
+            </div>
+            <p class="kbc-msg" id="kbcMsg"></p>
+          </div>
+          <ol class="kbc-ladder" id="kbcLadder"></ol>
+        </div>
+      </div>
+
+      <div class="kbc-screen" id="kbcEnd" hidden>
+        <h2 class="kbc-title" id="kbcEndTitle">Khel Khatam!</h2>
+        <p class="kbc-end-score"><span id="kbcEndXP">0</span> XP</p>
+        <p class="kbc-sub" id="kbcEndMsg"></p>
+        <div class="kbc-best">Best score: <b id="kbcBest2">0 XP</b></div>
+        <button type="button" id="kbcAgainBtn" class="bone-btn kbc-start-btn"><svg class="bone-shape" viewBox="0 0 360 100" preserveAspectRatio="none" aria-hidden="true"><g fill="#ff3b30"><circle cx="36" cy="31" r="24"/><circle cx="36" cy="69" r="24"/><circle cx="324" cy="31" r="24"/><circle cx="324" cy="69" r="24"/><rect x="36" y="27" width="288" height="46"/></g></svg><span class="bone-txt">Phir Khelo →</span></button>
+        <button type="button" id="kbcHomeBtn" class="btn outline kbc-home-btn">Home par wapas</button>
+      </div>
+    </div>
+  </div>
+
 <div class="bottom-progress"><div class="bottom-fill" id="progFill"></div></div>
 
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script src="quiz.js"></script>
 <script>
   // 2D / 3D mode toggle — quiz, progress (Leitner) aur XP dono modes mein shared hain.
   (function () {
