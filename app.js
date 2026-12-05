@@ -62,7 +62,7 @@
   // click on every tap of buttons, cards, chips and the 3D model
   // (hero show hamesha KHAMOSH hai — wahan koi click sound nahi)
   document.addEventListener('pointerdown', function (e) {
-    if (e.target.closest('#heroShow')) return;
+    if (e.target.closest('#heroShow') || e.target.closest('#handHeroShow')) return;
     if (e.target.closest('button, .level-card, .chip, canvas, .type-surface')) clickSound();
   }, { passive: true });
 

@@ -601,3 +601,51 @@ footer button {
   .kbc-options { grid-template-columns: 1fr; }
   .kbc-stage-slot #gl { height: min(52vw, 240px); }
 }
+
+/* ---------- HAND SECTION (Level 2 · haath ki 27 haddiyan) ----------
+   Skull section ka mirror — hero show, 3D stage, typing surface sab
+   wahi classes istemal karti hain; yahan sirf hand ke id-wale hisse
+   aur chhoti additions hain. */
+.hand-section {
+  margin-top: 44px; padding-top: 30px;
+  border-top: 1px solid var(--line);
+}
+#handHeroGl { width: 100%; height: min(92vw, 400px); }
+#handHeroGl canvas { display: block; touch-action: pan-y; cursor: grab; }
+#handHeroGl canvas:active { cursor: grabbing; }
+#handHeroSvg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; opacity: 0; transition: opacity .35s ease;
+}
+#handHeroLine { stroke: #ffd21f; stroke-width: 1.6; opacity: .85; }
+#handHeroDot { fill: #ffd21f; stroke: #000; stroke-width: 1.4; }
+.hero-show.focus #handHeroSvg { opacity: 1; }
+
+#hgl { width: 100%; height: min(118vw, 500px); touch-action: none; }
+#hgl canvas { display: block; }
+#hglLoading {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-weight: 700; font-size: 1rem; text-align: center; padding: 16px;
+  pointer-events: none;
+}
+
+/* skull ki .btn-row body.demo-on mein chhup jati hai (skull demo ke
+   liye) — hand ke buttons us se alag rakhe hain taake hamesha dikhen */
+.hbtn-row { display: flex; gap: 10px; justify-content: center; margin-top: 13px; }
+
+.hand-prog {
+  margin-top: 12px; height: 6px; border-radius: 999px;
+  background: #241f1a; overflow: hidden;
+}
+.hand-prog-fill {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, var(--amber), var(--teal));
+  transition: width .5s ease;
+}
+.hand-reset { text-align: center; margin-top: 14px; }
+.hand-reset button {
+  background: none; border: 1px solid var(--line); color: var(--muted);
+  border-radius: 999px; padding: 7px 15px; font-size: .8rem; cursor: pointer; min-height: 38px;
+}
+/* multi-word naam ('Proximal Thumb') — space ek fixed gap ki tarah */
+.wl.gap { padding: 0 3px; }
