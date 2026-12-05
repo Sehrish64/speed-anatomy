@@ -75,6 +75,7 @@ function makePreview(el) {
       renderer.setSize(w, h);
       renderer.setClearColor(0x000000, 0);
       el.appendChild(renderer.domElement);
+      renderer.domElement.style.pointerEvents = 'none'; // display-only preview — tap card par jaye, canvas par na ruke
 
       const scene = new THREE.Scene();
       scene.add(new THREE.HemisphereLight(0xfff4e0, 0x33261a, 0.95));
