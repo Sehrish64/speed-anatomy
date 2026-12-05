@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Speed Anatomy — Skull (Khopri)</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ff3b30'/%3E%3Cpath d='M36 12 L20 36 h9 L26 52 L44 27 h-10 z' fill='%23171310'/%3E%3C/svg%3E">
+<script>
+  // Theme: saved choice pehle paint se pehle lag jaye, flash na ho. Default = dark.
+  (function () {
+    try {
+      var t = localStorage.getItem('speedAnatomyTheme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -29,6 +38,7 @@
       <span class="wordmark">Speed <em>Anatomy</em></span>
     </div>
     <div class="header-actions">
+      <button type="button" id="themeBtn" class="theme-btn" aria-label="Theme badlein — light ya dark" aria-pressed="false"><svg class="ic-moon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M20.2 13.6A8.6 8.6 0 1 1 10.4 3.8a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg><svg class="ic-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.4" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></g></svg></button>
       <button type="button" id="soundBtn" class="sound-btn" aria-label="Sound on ya off karein"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="#f6f1e7"/><path class="sw" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4" stroke="#f6f1e7" stroke-width="1.8" fill="none" stroke-linecap="round"/><line class="slash" x1="4" y1="4" x2="20" y2="20" stroke="#ff6b5e" stroke-width="2.2" stroke-linecap="round"/></svg></button>
       <button type="button" id="playBtn" class="bone-btn bone-btn-head" aria-label="Play — game shuru karein"><svg class="bone-shape" viewBox="0 0 188 92" preserveAspectRatio="none" aria-hidden="true"><g fill="#ff3b30"><circle cx="27" cy="25" r="18"/><circle cx="27" cy="67" r="18"/><circle cx="161" cy="25" r="18"/><circle cx="161" cy="67" r="18"/><rect x="27" y="23" width="134" height="46"/></g></svg><span class="bone-txt">Play</span></button>
     </div>
@@ -62,6 +72,72 @@
 
 
   
+
+  <!-- ================= EXPLORE INDEX — homepage directory =================
+       Sab kuch ek tab mein ghusane ke bajaye: pehle ye saaf index,
+       jis cheez par tap karo wahi section khulta hai. -->
+  <section class="idx" id="explore">
+    <p class="idx-eyebrow">What is inside</p>
+    <h2 class="idx-title">From the skull, all the way <em>to the toes.</em></h2>
+    <p class="idx-sub">Every part of the body on its own clean shelf. Tap a live section to jump straight in — new sections unlock here as they are built.</p>
+    <div class="idx-grid">
+      <a class="idx-card" href="#gameArea">
+        <span class="idx-thumb"><img src="data:image/jpeg;base64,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" alt="3D skull" width="176" height="172"></span>
+        <span class="idx-name">Skull</span>
+        <span class="idx-status">17 bones · 3 rounds · typing game</span>
+        <span class="idx-badge live">Live</span>
+      </a>
+      <a class="idx-card" href="#handArea">
+        <span class="idx-thumb"><img src="data:image/jpeg;base64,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" alt="3D hand" width="176" height="172"></span>
+        <span class="idx-name">Hand</span>
+        <span class="idx-status">27 bones · 3 rounds · typing game</span>
+        <span class="idx-badge live">Live</span>
+      </a>
+      <button type="button" class="idx-card" id="idxKbc">
+        <span class="idx-thumb idx-thumb-txt">KBC</span>
+        <span class="idx-name">KBC Quiz</span>
+        <span class="idx-status">10 questions · 4 options · 50:50 lifeline</span>
+        <span class="idx-badge live">Live</span>
+      </button>
+      <div class="idx-card soon" aria-disabled="true">
+        <span class="idx-thumb"><svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true"><g fill="none" stroke="#ff3b30" stroke-width="2.3" stroke-linecap="round"><path d="M24 5v38"/><path d="M24 13c-5-2.5-10-2-13 .5C13.5 16.5 18 17.5 24 16"/><path d="M24 13c5-2.5 10-2 13 .5C34.5 16.5 30 17.5 24 16"/><path d="M24 23c-5-2.5-10-2-13 .5C13.5 26.5 18 27.5 24 26"/><path d="M24 23c5-2.5 10-2 13 .5C34.5 26.5 30 27.5 24 26"/><path d="M24 33c-4.5-2-9-1.8-11.5.5C14.8 36 19 37 24 36"/><path d="M24 33c4.5-2 9-1.8 11.5.5C33.2 36 29 37 24 36"/></g></svg></span>
+        <span class="idx-name">Rib Cage</span>
+        <span class="idx-status">24 ribs · sternum</span>
+        <span class="idx-badge soon">Soon</span>
+      </div>
+      <div class="idx-card soon" aria-disabled="true">
+        <span class="idx-thumb"><svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true"><path d="M24 5c-7.5 0-12 5-12 12.5 0 4 1.6 6.8 4 8.6V31c0 1.7 1.3 3 3 3h10c1.7 0 3-1.3 3-3v-5.4c2.4-1.8 4-4.6 4-8.6C36 10 31.5 5 24 5z" fill="none" stroke="#ff3b30" stroke-width="2.3"/><path d="M28.5 19.5l2.8 8-6 1.8-1.2-7.3z" fill="#ff3b30" opacity=".85"/></svg></span>
+        <span class="idx-name">Head Muscles</span>
+        <span class="idx-status">Face · jaw · chewing muscles</span>
+        <span class="idx-badge soon">Soon</span>
+      </div>
+      <div class="idx-card soon" aria-disabled="true">
+        <span class="idx-thumb"><svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true"><g fill="none" stroke="#ff3b30" stroke-width="2.3" stroke-linecap="round"><circle cx="24" cy="16" r="9"/><path d="M18 23c-2 5-5 8-9 10M24 25v13M30 23c2 5 5 8 9 10M20 24c-1 4-3 7-6 9M28 24c1 4 3 7 6 9"/></g></svg></span>
+        <span class="idx-name">Cranial Nerves</span>
+        <span class="idx-status">12 pairs · from the brain</span>
+        <span class="idx-badge soon">Soon</span>
+      </div>
+      <div class="idx-card soon" aria-disabled="true">
+        <span class="idx-thumb"><svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true"><g fill="none" stroke="#ff3b30" stroke-width="2.3" stroke-linejoin="round"><path d="M23 9a6.5 6.5 0 0 0-6-1.5A6.5 6.5 0 0 0 11 14c-2 1.2-3 3.3-3 5.7A6.8 6.8 0 0 0 11.5 32 6.3 6.3 0 0 0 17 41c.8.2 1.5-.3 1.5-1.2V12c0-1.8 1.8-3 4.5-3z"/><path d="M25 9a6.5 6.5 0 0 1 6-1.5A6.5 6.5 0 0 1 37 14c2 1.2 3 3.3 3 5.7A6.8 6.8 0 0 1 36.5 32 6.3 6.3 0 0 1 31 41c-.8.2-1.5-.3-1.5-1.2V12c0-1.8-1.8-3-4.5-3z"/></g></svg></span>
+        <span class="idx-name">Brain</span>
+        <span class="idx-status">Lobes · parts · functions</span>
+        <span class="idx-badge soon">Soon</span>
+      </div>
+      <div class="idx-card soon" aria-disabled="true">
+        <span class="idx-thumb"><svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true"><path d="M24 41S8 29.5 8 17.9C8 11.5 12.6 8 17.2 8c2.9 0 5.4 1.6 6.8 4 1.4-2.4 3.9-4 6.8-4C35.4 8 40 11.5 40 17.9 40 29.5 24 41 24 41z" fill="none" stroke="#ff3b30" stroke-width="2.3" stroke-linejoin="round"/></svg></span>
+        <span class="idx-name">Heart</span>
+        <span class="idx-status">Chambers · valves · beat</span>
+        <span class="idx-badge soon">Soon</span>
+      </div>
+      <div class="idx-card soon" aria-disabled="true">
+        <span class="idx-thumb"><svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true"><g fill="none" stroke="#ff3b30" stroke-width="2.3" stroke-linecap="round"><path d="M24 4v16"/><path d="M24 10c-3.5-2.2-7.5-2-9.5 1M24 10c3.5-2.2 7.5-2 9.5 1"/><path d="M24 20c0 6-8 7-8 13"/><path d="M24 20c0 6 8 7 8 13"/><path d="M16 33c0 4-4 5-4 10M32 33c0 4 4 5 4 10"/></g></svg></span>
+        <span class="idx-name">Arteries</span>
+        <span class="idx-status">Blood vessels · pathways</span>
+        <span class="idx-badge soon">Soon</span>
+      </div>
+    </div>
+  </section>
+
   <main class="game" id="gameArea">
     <div class="mode-toggle" role="tablist" aria-label="2D ya 3D mode">
       <button type="button" id="mode2d" class="mode-btn">2D Diagram</button>
@@ -476,6 +552,25 @@
     }
     b2.addEventListener('click', function () { setMode(false); });
     b3.addEventListener('click', function () { setMode(true); });
+  })();
+</script>
+<script>
+  // Theme toggle (header) + index ki KBC card.
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById('themeBtn');
+    function sync() {
+      btn.setAttribute('aria-pressed', root.getAttribute('data-theme') === 'light' ? 'true' : 'false');
+    }
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('speedAnatomyTheme', next); } catch (e) {}
+      sync();
+    });
+    sync();
+    var k = document.getElementById('idxKbc');
+    if (k) k.addEventListener('click', function () { document.getElementById('kbcBtn').click(); });
   })();
 </script>
 <script type="importmap">
