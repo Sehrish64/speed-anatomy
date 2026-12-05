@@ -649,3 +649,113 @@ footer button {
 }
 /* multi-word naam ('Proximal Thumb') — space ek fixed gap ki tarah */
 .wl.gap { padding: 0 3px; }
+
+/* ---------- theme toggle (header) ---------- */
+.theme-btn {
+  width: 42px; height: 42px; border-radius: 50%; cursor: pointer;
+  background: var(--panel2); border: 1px solid var(--line); color: var(--ink);
+  display: flex; align-items: center; justify-content: center; padding: 0; flex: none;
+}
+.theme-btn:active { transform: scale(.94); }
+.theme-btn .ic-sun { display: none; }
+html[data-theme="light"] .theme-btn .ic-sun { display: block; }
+html[data-theme="light"] .theme-btn .ic-moon { display: none; }
+@media (max-width: 430px) { .theme-btn { width: 38px; height: 38px; } }
+
+/* ---------- EXPLORE index (homepage directory) ---------- */
+.idx { margin-top: 34px; }
+.idx-eyebrow {
+  font-family: var(--mono); font-size: .7rem; font-weight: 700;
+  letter-spacing: .24em; text-transform: uppercase; color: var(--amber);
+}
+.idx-title {
+  font-family: 'Baloo 2', system-ui, sans-serif;
+  font-size: clamp(1.95rem, 8.6vw, 2.65rem); font-weight: 800;
+  line-height: 1.08; margin-top: 8px;
+}
+.idx-title em {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic; font-weight: 700; color: var(--amber);
+}
+.idx-sub { color: var(--muted); font-size: .98rem; line-height: 1.55; margin-top: 10px; max-width: 46ch; }
+.idx-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+.idx-card {
+  position: relative; display: block; width: 100%; text-align: left;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 20px;
+  padding: 12px; color: var(--ink); font: inherit; cursor: pointer; text-decoration: none;
+}
+a.idx-card:active, button.idx-card:active { transform: scale(.98); }
+.idx-thumb {
+  display: flex; align-items: center; justify-content: center;
+  height: 92px; border-radius: 14px; background: var(--panel2);
+  overflow: hidden; margin-bottom: 11px; line-height: 0;
+}
+.idx-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.idx-thumb-txt {
+  font-family: 'Baloo 2', system-ui, sans-serif; font-weight: 800;
+  font-size: 1.55rem; letter-spacing: .08em; color: #171310; line-height: 1;
+  background: linear-gradient(180deg, #f2d06b, #d9a441);
+}
+.idx-name {
+  display: block; font-family: 'Baloo 2', system-ui, sans-serif;
+  font-weight: 800; font-size: 1.14rem; line-height: 1.12;
+}
+.idx-status { display: block; color: var(--muted); font-size: .8rem; margin-top: 3px; line-height: 1.35; }
+.idx-badge {
+  position: absolute; top: 20px; right: 20px;
+  font-family: var(--mono); font-size: .58rem; font-weight: 700;
+  letter-spacing: .16em; text-transform: uppercase;
+  padding: 4px 8px; border-radius: 999px;
+}
+.idx-badge.live { background: rgba(10, 30, 26, .55); color: #8df2e2; border: 1px solid rgba(45, 212, 191, .5); }
+.idx-badge.soon { background: rgba(0, 0, 0, .45); color: #cfc6ae; border: 1px solid rgba(255, 255, 255, .14); }
+.idx-card.soon { cursor: default; opacity: .78; }
+
+/* ---------- LIGHT theme (toggle) ----------
+   Sirf variables + chand hardcoded rang badalte hain. 3D stages, hero
+   show aur un ke andar ke labels jaan boojh kar dark rehte hain —
+   skull safed haddi hai, kaale stage par hi dono theme mein saaf dikhti hai. */
+html[data-theme="light"] {
+  --bg: #faf6ef;
+  --panel: #fffdf8;
+  --panel2: #f0e8d8;
+  --ink: #1d1a17;
+  --muted: #6f6659;
+  --cream: #8a6d1f;
+  --line: #e2d7c2;
+  --bad: #d92d20;
+}
+html[data-theme="light"] .site-header { background: rgba(250, 246, 239, .92); }
+html[data-theme="light"] .wordmark { text-shadow: none; }
+html[data-theme="light"] #mascotSvg g[fill="#f5eedc"] { fill: #e9dcbc; }
+html[data-theme="light"] .sound-btn svg path:first-child { fill: #1d1a17; }
+html[data-theme="light"] .sound-btn svg path.sw { stroke: #1d1a17; }
+html[data-theme="light"] .hero-sub, html[data-theme="light"] .hint-line { color: #575046; }
+html[data-theme="light"] .level-card.active { background: linear-gradient(160deg, #ffe9e6 0%, var(--panel) 62%); }
+html[data-theme="light"] .lc-thumb { background: #f0e8d8; }
+html[data-theme="light"] .mode-btn.active, html[data-theme="light"] .btn.primary { color: #faf6ef; }
+html[data-theme="light"] .btn.outline, html[data-theme="light"] .kbc-quit { border-color: #c9b995; }
+html[data-theme="light"] .feedback.good, html[data-theme="light"] .kbc-msg.good,
+html[data-theme="light"] .chip.mastered,
+html[data-theme="light"] .kbc-ladder .rung.done,
+html[data-theme="light"] .kbc-ladder .rung.done .rung-n { color: #0f766e; }
+html[data-theme="light"] .feedback.bad, html[data-theme="light"] .kbc-msg.bad { color: #c2271b; }
+html[data-theme="light"] .chip .dots .off { color: #cfc4ae; }
+html[data-theme="light"] .kbc-entry { background: linear-gradient(160deg, #fdf3d8 0%, var(--panel) 65%); }
+html[data-theme="light"] .kbc-entry-sub { color: #6f6659; }
+html[data-theme="light"] .kbc-overlay {
+  background:
+    radial-gradient(90% 46% at 50% -4%, rgba(217, 164, 65, .16) 0%, rgba(0, 0, 0, 0) 60%),
+    radial-gradient(120% 90% at 50% 0%, #fffdf6 0%, #faf6ef 58%);
+}
+html[data-theme="light"] .kbc-sub { color: #575046; }
+html[data-theme="light"] .kbc-opt.picked { background: #f7ecd2; }
+html[data-theme="light"] .kbc-opt-letter, html[data-theme="light"] .kbc-best b,
+html[data-theme="light"] .kbc-rules b, html[data-theme="light"] .kbc-end-score { color: #9a7414; }
+html[data-theme="light"] .kbc-ladder .rung { background: rgba(255, 253, 248, .85); }
+html[data-theme="light"] .kbc-msg.note { color: #8a6d1f; }
+html[data-theme="light"] .hand-prog, html[data-theme="light"] .bottom-progress { background: #e7dcc6; }
+html[data-theme="light"] .stage, html[data-theme="light"] .hero-show { --muted: #a79d8d; }
+html[data-theme="light"] .idx-badge.live { background: rgba(255, 253, 248, .8); color: #0f766e; }
+html[data-theme="light"] .idx-badge.soon { background: rgba(255, 253, 248, .75); color: #6f6659; border-color: rgba(29, 26, 23, .14); }
+html[data-theme="light"] .idx-card { box-shadow: 0 8px 22px rgba(29, 26, 23, .07); }
