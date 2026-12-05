@@ -291,9 +291,19 @@ window.addEventListener('sa:demo', function (e) {
   }
 });
 
-// 3D is the default mode in the restyled UI — if the 3D stage is visible
-// on load, start right away (the toggle can still switch to 2D).
-if (!document.getElementById('stage3d').hidden) window.SA3D.show();
+// 3D is the default mode in the restyled UI, lekin pehla paint halka
+// rakhne ke liye scene tabhi start hota hai jab stage pehli baar screen
+// ke paas aaye — ya jab koi SA3D.show() khud bula le (mode toggle / KBC
+// quiz dono wahi istemal karte hain, init wahan pehle se idempotent hai).
+(function lazyShow() {
+  const s3 = document.getElementById('stage3d');
+  if (!s3 || s3.hidden) return;
+  if (!window.IntersectionObserver) { window.SA3D.show(); return; }
+  const io = new IntersectionObserver(function (en) {
+    if (en[0].isIntersecting) { io.disconnect(); window.SA3D.show(); }
+  }, { rootMargin: '240px' });
+  io.observe(s3);
+})();
 
 // =====================================================================
 // HERO SHOW — home hero mein LIVE exploded skull. Ye koi VIDEO nahi hai:
@@ -604,5 +614,16 @@ if (!document.getElementById('stage3d').hidden) window.SA3D.show();
     updateLabel(heroWrap.clientWidth, heroWrap.clientHeight);
   }
 
-  initHero();
+  // Hero show bhi lazy hai: pehla paint halka rahe, is liye init tab jab
+  // hero screen par aaye (home par ye foran hota hai — bas pehle paint ke
+  // baad wale frame mein). Safety timer har soorat mein init kar dega.
+  if (window.IntersectionObserver) {
+    const hio = new IntersectionObserver(function (en) {
+      if (en[0].isIntersecting) { hio.disconnect(); initHero(); }
+    }, { rootMargin: '120px' });
+    hio.observe(heroBox);
+    setTimeout(function () { if (!hRenderer) { hio.disconnect(); initHero(); } }, 2500);
+  } else {
+    initHero();
+  }
 })();
