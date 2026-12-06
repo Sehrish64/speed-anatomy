@@ -7,7 +7,7 @@
 // off-screen / hidden-tab par pause, pixelRatio cap 1.5, ek hi shared
 // render loop. WebGL ya model fail ho jaye to poster image hi rehti hai.
 import * as THREE from 'three';
-import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
+import { OBJLoader } from './glb-loader.js';
 
 const SKULL_FILES = {
   frontal:   ['frontal.obj'],
@@ -39,17 +39,36 @@ const HAND_FILES = {
   'distal-middle': ['distal-middle.obj'], 'distal-ring': ['distal-ring.obj'],
   'distal-little': ['distal-little.obj']
 };
+const CAGE_FILES = {
+  'rib-1': ['rib-1-r.obj', 'rib-1-l.obj'], 'rib-2': ['rib-2-r.obj', 'rib-2-l.obj'],
+  'rib-3': ['rib-3-r.obj', 'rib-3-l.obj'], 'rib-4': ['rib-4-r.obj', 'rib-4-l.obj'],
+  'rib-5': ['rib-5-r.obj', 'rib-5-l.obj'], 'rib-6': ['rib-6-r.obj', 'rib-6-l.obj'],
+  'rib-7': ['rib-7-r.obj', 'rib-7-l.obj'], 'rib-8': ['rib-8-r.obj', 'rib-8-l.obj'],
+  'rib-9': ['rib-9-r.obj', 'rib-9-l.obj'], 'rib-10': ['rib-10-r.obj', 'rib-10-l.obj'],
+  'rib-11': ['rib-11-r.obj', 'rib-11-l.obj'], 'rib-12': ['rib-12-r.obj', 'rib-12-l.obj'],
+  'sternum': ['sternum-manubrium.obj', 'sternum-body.obj', 'sternum-xiphoid.obj'],
+  'thoracic-1': ['thoracic-1.obj'], 'thoracic-2': ['thoracic-2.obj'],
+  'thoracic-3': ['thoracic-3.obj'], 'thoracic-4': ['thoracic-4.obj'],
+  'thoracic-5': ['thoracic-5.obj'], 'thoracic-6': ['thoracic-6.obj'],
+  'thoracic-7': ['thoracic-7.obj'], 'thoracic-8': ['thoracic-8.obj'],
+  'thoracic-9': ['thoracic-9.obj'], 'thoracic-10': ['thoracic-10.obj'],
+  'thoracic-11': ['thoracic-11.obj'], 'thoracic-12': ['thoracic-12.obj']
+};
 const SETS = {
   skull: { dir: 'models/', files: SKULL_FILES,
            tour: ['frontal', 'parietal', 'zygomatic', 'temporal', 'maxilla', 'mandible', 'occipital', 'nasal'] },
   hand:  { dir: 'models-hand/', files: HAND_FILES,
-           tour: ['scaphoid', 'capitate', 'metacarpal-3', 'proximal-thumb', 'hamate', 'distal-middle', 'pisiform', 'trapezium'] }
+           tour: ['scaphoid', 'capitate', 'metacarpal-3', 'proximal-thumb', 'hamate', 'distal-middle', 'pisiform', 'trapezium'] },
+  cage:  { dir: 'models-cage/', files: CAGE_FILES,
+           tour: ['sternum', 'rib-1', 'rib-4', 'rib-7', 'rib-10', 'thoracic-1', 'thoracic-6', 'thoracic-12'] }
 };
 const REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
 function boneName(setKey, id) {
   const list = setKey === 'skull'
     ? (typeof BONES !== 'undefined' ? BONES : [])
+    : setKey === 'cage'
+    ? (typeof CAGE_BONES !== 'undefined' ? CAGE_BONES : [])
     : (typeof HAND_BONES !== 'undefined' ? HAND_BONES : []);
   for (let i = 0; i < list.length; i++) if (list[i].id === id) return list[i].name;
   return id;

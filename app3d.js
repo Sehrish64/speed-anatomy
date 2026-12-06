@@ -3,7 +3,8 @@
 // Touch: one finger rotate, pinch zoom (OrbitControls).
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
+import { OBJLoader, preloadSection } from './glb-loader.js';
+import { HERO_EXTRA } from './hero-registry.js';
 
 // bone id (same ids as data.js / 2D SVG) -> OBJ files in models/
 const BONE_FILES = {
@@ -305,17 +306,25 @@ window.addEventListener('sa:demo', function (e) {
   io.observe(s3);
 })();
 
+
 // =====================================================================
-// HERO SHOW — home hero mein LIVE exploded skull. Ye koi VIDEO nahi hai:
-// wahi asal 17 BodyParts3D pieces, real-time three.js scene, Play button
-// ke upar. Aur ye hamesha KHAMOSH hai — is section mein koi sound call
+// HERO SHOW — home hero mein LIVE 3D show. Ye koi VIDEO nahi hai:
+// asal BodyParts3D pieces, real-time three.js scene, Play button ke
+// upar. Aur ye hamesha KHAMOSH hai — is section mein koi sound call
 // nahi hota (app.js ka global click handler bhi #heroShow ko skip karta
-// hai). Cycle: khopri assembled ghoomti hai -> haddiyan phailti hain
-// (exploded view, halki float) -> ek ek haddi YELLOW highlight + label
-// line ke saath focus hoti hai -> sab wapas jud jati hain, loop repeat.
+// hai). Cycle: part assembled ghoomta hai -> pieces phailte hain
+// (exploded view, halki float) -> ek ek hissa YELLOW highlight + label
+// line ke saath focus hota hai -> sab wapas jud jate hain, loop repeat.
 // INTERACTIVE: user canvas ko pakre to auto-animation wahin tham jati
 // hai (timeline + rotation dono ruk jate hain); chhorne ke thodi der
 // baad show khud dobara chal parta hai.
+//
+// VIEWER SWITCHER (Sehrish, Dec 2026): upar wale panel (strip) ke har
+// part ka click ISI viewer mein part badal deta hai — koi page change
+// nahi. Naya part jab bhi bane, use bas HERO_PARTS mein ek entry de
+// kar strip mein data-hero-part="<key>" wala button lagana hai —
+// switcher khud sambhal lega. (Standing rule: "Jo jo bante jayen,
+// usko isi panel mein add karte jana.")
 // =====================================================================
 (function heroShow() {
   const heroWrap = document.getElementById('heroGl');
@@ -328,19 +337,84 @@ window.addEventListener('sa:demo', function (e) {
   const lineEl = document.getElementById('heroLine');
   const dotEl = document.getElementById('heroDot');
 
-  const BONE_INFO = {};
-  if (typeof BONES !== 'undefined') BONES.forEach(function (b) { BONE_INFO[b.id] = b; });
-  // focus tour — bari, pehchan-wali haddiyan pehle
-  const TOUR = ['frontal', 'parietal', 'temporal', 'zygomatic', 'maxilla',
-    'mandible', 'nasal', 'occipital', 'sphenoid', 'ethmoid', 'lacrimal'];
+  // ---- part registry: id -> files, labels, focus tour, orientation ----
+  const HAND_FILES_HERO = {
+    'scaphoid': ['scaphoid.obj'], 'lunate': ['lunate.obj'],
+    'triquetrum': ['triquetrum.obj'], 'pisiform': ['pisiform.obj'],
+    'trapezium': ['trapezium.obj'], 'trapezoid': ['trapezoid.obj'],
+    'capitate': ['capitate.obj'], 'hamate': ['hamate.obj'],
+    'metacarpal-1': ['metacarpal-1.obj'], 'metacarpal-2': ['metacarpal-2.obj'],
+    'metacarpal-3': ['metacarpal-3.obj'], 'metacarpal-4': ['metacarpal-4.obj'],
+    'metacarpal-5': ['metacarpal-5.obj'],
+    'proximal-thumb': ['proximal-thumb.obj'], 'proximal-index': ['proximal-index.obj'],
+    'proximal-middle': ['proximal-middle.obj'], 'proximal-ring': ['proximal-ring.obj'],
+    'proximal-little': ['proximal-little.obj'],
+    'middle-index': ['middle-index.obj'], 'middle-middle': ['middle-middle.obj'],
+    'middle-ring': ['middle-ring.obj'], 'middle-little': ['middle-little.obj'],
+    'distal-thumb': ['distal-thumb.obj'], 'distal-index': ['distal-index.obj'],
+    'distal-middle': ['distal-middle.obj'], 'distal-ring': ['distal-ring.obj'],
+    'distal-little': ['distal-little.obj']
+  };
+  const CAGE_FILES_HERO = {
+    'rib-1': ['rib-1-r.obj', 'rib-1-l.obj'], 'rib-2': ['rib-2-r.obj', 'rib-2-l.obj'],
+    'rib-3': ['rib-3-r.obj', 'rib-3-l.obj'], 'rib-4': ['rib-4-r.obj', 'rib-4-l.obj'],
+    'rib-5': ['rib-5-r.obj', 'rib-5-l.obj'], 'rib-6': ['rib-6-r.obj', 'rib-6-l.obj'],
+    'rib-7': ['rib-7-r.obj', 'rib-7-l.obj'], 'rib-8': ['rib-8-r.obj', 'rib-8-l.obj'],
+    'rib-9': ['rib-9-r.obj', 'rib-9-l.obj'], 'rib-10': ['rib-10-r.obj', 'rib-10-l.obj'],
+    'rib-11': ['rib-11-r.obj', 'rib-11-l.obj'], 'rib-12': ['rib-12-r.obj', 'rib-12-l.obj'],
+    'sternum': ['sternum-manubrium.obj', 'sternum-body.obj', 'sternum-xiphoid.obj'],
+    'thoracic-1': ['thoracic-1.obj'], 'thoracic-2': ['thoracic-2.obj'],
+    'thoracic-3': ['thoracic-3.obj'], 'thoracic-4': ['thoracic-4.obj'],
+    'thoracic-5': ['thoracic-5.obj'], 'thoracic-6': ['thoracic-6.obj'],
+    'thoracic-7': ['thoracic-7.obj'], 'thoracic-8': ['thoracic-8.obj'],
+    'thoracic-9': ['thoracic-9.obj'], 'thoracic-10': ['thoracic-10.obj'],
+    'thoracic-11': ['thoracic-11.obj'], 'thoracic-12': ['thoracic-12.obj']
+  };
+  function infoMap(list) {
+    const m = {};
+    if (typeof list !== 'undefined' && list) list.forEach(function (b) { m[b.id] = b; });
+    return m;
+  }
+  const HERO_PARTS = {
+    skull: {
+      dir: 'models', files: BONE_FILES, flip: false, fit: 3.3, explodeF: 0.36,
+      info: infoMap(typeof BONES !== 'undefined' ? BONES : null),
+      tour: ['frontal', 'parietal', 'temporal', 'zygomatic', 'maxilla',
+        'mandible', 'nasal', 'occipital', 'sphenoid', 'ethmoid', 'lacrimal']
+    },
+    hand: {
+      dir: 'models-hand', files: HAND_FILES_HERO, flip: true,
+      info: infoMap(typeof HAND_BONES !== 'undefined' ? HAND_BONES : null),
+      tour: ['scaphoid', 'capitate', 'metacarpal-3', 'proximal-thumb',
+        'hamate', 'distal-middle', 'pisiform', 'trapezium']
+    },
+    cage: {
+      dir: 'models-cage', files: CAGE_FILES_HERO, flip: true,
+      info: infoMap(typeof CAGE_BONES !== 'undefined' ? CAGE_BONES : null),
+      tour: ['sternum', 'rib-1', 'rib-4', 'rib-7', 'rib-10', 'rib-12',
+        'thoracic-1', 'thoracic-6', 'thoracic-12']
+    }
+  };
+  // baqi tamam LIVE sections (heart, brain, nerves, muscles, arteries)
+  // hero-registry.js se aate hain — wo har section ke apne data files se
+  // generated hai. Naya section live ho to registry mein entry aa jayegi
+  // aur wo khud panel + switcher mein shamil ho jayega.
+  Object.keys(HERO_EXTRA).forEach(function (k) {
+    if (k !== 'cage_order_note' && !HERO_PARTS[k]) HERO_PARTS[k] = HERO_EXTRA[k];
+  });
   const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   let hRenderer, hScene, hCamera, hClock;
-  let hOuter, hRot, hScaler, hModel;
-  let hPieces = [];        // {obj, boneId, dir, dist, phase, centroid, meshes}
-  let hByBone = {};        // boneId -> [piece]
+  let hOuter, hRot, hScaler;
+  let hPieces = [];        // active part ke pieces
+  let hByBone = {};        // active part: boneId -> [piece]
   let hReady = false, hVisible = true;
   let hLocalH = 1, hMaxDist = 1;
+  let activeKey = null;
+  let activeExplode = 1;   // nerves jaise parts ke liye 0 (markers jagah par rehte hain)
+  let activeExplodeF = 0.36; // explode distance factor: skull 0.36, baqi sections 0.20
+  let PART_INFO = {}, TOUR = [];
+  const parts = {};        // key -> {group, model, pieces, byBone, localH, maxDist, scale, pos, ready, loading}
 
   // timeline
   const T_ASSEMBLED = 2.8, T_MOVE = 1.6, T_FOCUS = 2.3;
@@ -365,7 +439,7 @@ window.addEventListener('sa:demo', function (e) {
       hByBone[bid].forEach(function (p) {
         p.meshes.forEach(function (m) {
           if (!id) {
-            m.material.color.setHex(0xf6f0e0);
+            m.material.color.setHex(m.userData.baseColor !== undefined ? m.userData.baseColor : 0xf6f0e0);
             m.material.emissive.setHex(0x000000); m.material.emissiveIntensity = 0;
             m.material.transparent = false; m.material.opacity = 1;
           } else if (isT) {
@@ -382,9 +456,9 @@ window.addEventListener('sa:demo', function (e) {
         });
       });
     });
-    if (id && BONE_INFO[id]) {
-      nameEl.textContent = BONE_INFO[id].name;
-      hintEl.textContent = BONE_INFO[id].hint || '';
+    if (id && PART_INFO[id]) {
+      nameEl.textContent = PART_INFO[id].name;
+      hintEl.textContent = PART_INFO[id].hint || '';
       heroBox.classList.add('focus');
     } else {
       heroBox.classList.remove('focus');
@@ -414,6 +488,151 @@ window.addEventListener('sa:demo', function (e) {
     if (Math.abs(target - explodeF) < 0.001) explodeF = target;
   }
 
+  // ek part ke pieces GLB se bana kar cache karo (scene mein tab lagao
+  // jab wo active ho) — purana finishHero wala hisaab har part ke liye.
+  function loadPart(key, onReady) {
+    if (parts[key]) { if (parts[key].ready && onReady) onReady(); return; }
+    const cfg = HERO_PARTS[key];
+    if (!cfg) return;
+    const part = parts[key] = {
+      ready: false, pieces: [], byBone: {},
+      group: new THREE.Group(), model: new THREE.Group(),
+      localH: 1, maxDist: 1, scale: 1, pos: new THREE.Vector3()
+    };
+    if (cfg.flip) part.group.rotation.z = Math.PI; // BP3D mein haath/pasliyan ulta latke hain
+    part.model.rotation.x = -Math.PI / 2; // BP3D Z-up -> Y-up (game scene jaisa)
+    part.group.add(part.model);
+
+    const loader = new OBJLoader();
+    const ids = Object.keys(cfg.files);
+    let total = 0, done = 0, failed = 0;
+    ids.forEach(function (id) { total += cfg.files[id].length; part.byBone[id] = []; });
+    if (cfg.markers) Object.keys(cfg.markers.pos).forEach(function (id) { part.byBone[id] = []; });
+
+    function pieceDone() {
+      done++;
+      if (done + failed >= total) finishPart(key, part, onReady);
+    }
+    ids.forEach(function (boneId) {
+      cfg.files[boneId].forEach(function (file) {
+        loader.load(cfg.dir + '/' + file, function (obj) {
+          const meshes = [];
+          obj.traverse(function (child) {
+            if (child.isMesh) { child.material = heroMat(); meshes.push(child); }
+          });
+          const cbox = new THREE.Box3().setFromObject(obj); // parentless = local (shared BP3D space)
+          const piece = {
+            obj: obj, boneId: boneId, meshes: meshes,
+            centroid: cbox.getCenter(new THREE.Vector3()),
+            dir: new THREE.Vector3(), dist: 0, phase: Math.random() * Math.PI * 2
+          };
+          part.pieces.push(piece);
+          part.byBone[boneId].push(piece);
+          part.model.add(obj);
+          pieceDone();
+        }, undefined, function () { failed++; pieceDone(); });
+      });
+    });
+  }
+
+  function finishPart(key, part, onReady) {
+    const cfg = HERO_PARTS[key];
+    if (!part.pieces.length) return;
+    // poori part ka local box -> centre, height, explode distances
+    const union = new THREE.Box3();
+    part.pieces.forEach(function (p) { union.union(new THREE.Box3().setFromObject(p.obj)); });
+    const centre = union.getCenter(new THREE.Vector3());
+    const usize = union.getSize(new THREE.Vector3());
+    part.localH = usize.z || 1; // local space mein Z up hai
+    part.maxDist = 0.0001;
+    part.pieces.forEach(function (p) {
+      p.dir.copy(p.centroid).sub(centre);
+      p.dist = p.dir.length();
+      if (p.dist > part.maxDist) part.maxDist = p.dist;
+      if (p.dist > 0.0001) p.dir.divideScalar(p.dist); else p.dir.set(0, 0, 1);
+    });
+    // markers wale part (cranial nerves): asal nerve meshes maujud hi
+    // nahi — har nerve ki jagah us ke nikalne ki jagah par sphere marker
+    // (nerves3d.js wala hi tareeqa; marker diagram nishan hai, model nahi)
+    if (cfg.markers) {
+      const geo = new THREE.SphereGeometry(cfg.markers.radius, 20, 14);
+      Object.keys(cfg.markers.pos).forEach(function (id) {
+        const p0 = cfg.markers.pos[id];
+        const mat = new THREE.MeshStandardMaterial({ color: cfg.markers.baseColor, roughness: 0.45, metalness: 0 });
+        [-1, 1].forEach(function (sgn) {
+          const s = new THREE.Mesh(geo, mat);
+          s.userData.baseColor = cfg.markers.baseColor;
+          s.position.set(p0[0] * sgn, p0[1], p0[2]);
+          part.model.add(s);
+          const piece = {
+            obj: s, boneId: id, meshes: [s], marker: true,
+            centroid: new THREE.Vector3(p0[0] * sgn, p0[1], p0[2]),
+            dir: new THREE.Vector3(0, 0, 1), dist: 0, phase: Math.random() * Math.PI * 2
+          };
+          part.pieces.push(piece);
+          part.byBone[id].push(piece);
+        });
+      });
+    }
+    // centre + scale (game scene wala tareeqa) — LEKIN offset group ke
+    // ANDAR lagta hai (position, unscaled): hRot ghoomta hai, is liye
+    // offset agar bahar (hOuter) par lage to part rotation ke saath
+    // orbit karke frame se bahar nikal jata hai (haath ke centre ka
+    // XZ fasla bara hai — wahi purana hero bug jo khopri par halka tha).
+    part.group.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(part.group);
+    const wcentre = box.getCenter(new THREE.Vector3());
+    const wsize = box.getSize(new THREE.Vector3());
+    part.scale = (cfg.fit || 2.55) / (wsize.y || 1); // har section ke apne hero wala fit (skull 3.3, baqi 2.55)
+    part.pos.copy(wcentre); // attach par group.position = -centre
+    part.explodeF = cfg.explodeF != null ? cfg.explodeF : 0.2; // skull hero 0.36, baqi sections 0.20 (un ke apne heroes ki tarah)
+    part.ready = true;
+    if (onReady) onReady();
+  }
+
+  function attachPart(key) {
+    const part = parts[key];
+    if (!part || !part.ready) return;
+    if (activeKey && parts[activeKey]) hScaler.remove(parts[activeKey].group);
+    activeKey = key;
+    activeExplodeF = part.explodeF;
+    hScaler.add(part.group);
+    part.group.position.copy(part.pos).multiplyScalar(-1); // centre ko origin par (rotation-safe)
+    hScaler.scale.setScalar(part.scale);
+    hOuter.position.set(0, 0, 0);
+    hPieces = part.pieces;
+    hByBone = part.byBone;
+    hLocalH = part.localH;
+    hMaxDist = part.maxDist;
+    PART_INFO = HERO_PARTS[key].info;
+    TOUR = HERO_PARTS[key].tour;
+    activeExplode = (HERO_PARTS[key].explode === 0) ? 0 : 1;
+    activeExplodeF = part.explodeF;
+    // show dobara shuru se: assembled -> explode -> label tour
+    phase = 'assembled'; phaseT = 0; tourIdx = -1; explodeF = 0;
+    setHeroFocus(null);
+    hReady = true;
+    heroResize();
+  }
+
+  function showPart(key) {
+    if (!HERO_PARTS[key] || key === activeKey) return;
+    if (parts[key] && parts[key].ready) attachPart(key);
+    else loadPart(key, function () { attachPart(key); });
+  }
+  window.SA_HERO_PART = showPart;
+
+  // strip (upar wala panel) ke buttons — page change NAHI, yahi swap
+  document.querySelectorAll('[data-hero-part]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      showPart(btn.getAttribute('data-hero-part'));
+      document.querySelectorAll('[data-hero-part]').forEach(function (b) {
+        b.classList.toggle('active', b === btn);
+      });
+      heroBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+
   function initHero() {
     hRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     hRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
@@ -433,75 +652,21 @@ window.addEventListener('sa:demo', function (e) {
     hOuter = new THREE.Group();
     hRot = new THREE.Group();
     hScaler = new THREE.Group();
-    hModel = new THREE.Group();
-    hModel.rotation.x = -Math.PI / 2; // BP3D Z-up -> Y-up (game scene jaisa)
-    hScaler.add(hModel); hRot.add(hScaler); hOuter.add(hRot);
+    hRot.add(hScaler); hOuter.add(hRot);
     hScene.add(hOuter);
+    hClock = new THREE.Clock();
 
-    const loader = new OBJLoader();
-    const ids = Object.keys(BONE_FILES);
-    let total = 0, done = 0, failed = 0;
-    ids.forEach(function (id) { total += BONE_FILES[id].length; hByBone[id] = []; });
-
-    function pieceDone() {
-      done++;
-      if (done + failed >= total) finishHero();
-    }
-    ids.forEach(function (boneId) {
-      BONE_FILES[boneId].forEach(function (file) {
-        function onObj(obj) {
-          const meshes = [];
-          obj.traverse(function (child) {
-            if (child.isMesh) { child.material = heroMat(); meshes.push(child); }
-          });
-          const cbox = new THREE.Box3().setFromObject(obj); // parentless = local (shared BP3D space)
-          const piece = {
-            obj: obj, boneId: boneId, meshes: meshes,
-            centroid: cbox.getCenter(new THREE.Vector3()),
-            dir: new THREE.Vector3(), dist: 0, phase: Math.random() * Math.PI * 2
-          };
-          hPieces.push(piece);
-          hByBone[boneId].push(piece);
-          hModel.add(obj);
-          pieceDone();
-        }
-        if (window.SA_MODELS && window.SA_MODELS[file]) {
-          try { onObj(loader.parse(window.SA_MODELS[file])); }
-          catch (e) { failed++; pieceDone(); }
-        } else {
-          loader.load('models/' + file, onObj, undefined, function () { failed++; pieceDone(); });
-        }
+    loadPart('skull', function () {
+      attachPart('skull');
+      requestAnimationFrame(heroLoop);
+      // baqi parts panel order mein peeche se tayyar rakho — pehla click
+      // foran swap kare, aur pehla paint in ki wajah se slow na ho.
+      const order = ['hand', 'cage', 'heart', 'brain', 'nerves', 'muscles', 'arteries'];
+      order.forEach(function (k, i) {
+        setTimeout(function () { preloadSection(HERO_PARTS[k].dir); }, 800 + i * 500);
+        setTimeout(function () { loadPart(k); }, 2400 + i * 700);
       });
     });
-
-    function finishHero() {
-      if (!hPieces.length) return;
-      // poori khopri ka local box -> centre, height, explode distances
-      const union = new THREE.Box3();
-      hPieces.forEach(function (p) { union.union(new THREE.Box3().setFromObject(p.obj)); });
-      const centre = union.getCenter(new THREE.Vector3());
-      const usize = union.getSize(new THREE.Vector3());
-      hLocalH = usize.z || 1; // local space mein Z up hai
-      hMaxDist = 0.0001;
-      hPieces.forEach(function (p) {
-        p.dir.copy(p.centroid).sub(centre);
-        p.dist = p.dir.length();
-        if (p.dist > hMaxDist) hMaxDist = p.dist;
-        if (p.dist > 0.0001) p.dir.divideScalar(p.dist); else p.dir.set(0, 0, 1);
-      });
-      // centre + scale (game scene wala tareeqa)
-      hOuter.updateMatrixWorld(true);
-      const box = new THREE.Box3().setFromObject(hModel);
-      const wcentre = box.getCenter(new THREE.Vector3());
-      const wsize = box.getSize(new THREE.Vector3());
-      const s = 3.3 / (wsize.y || 1);
-      hScaler.scale.setScalar(s);
-      hOuter.position.set(-wcentre.x * s, -wcentre.y * s, -wcentre.z * s);
-      hClock = new THREE.Clock();
-      hReady = true;
-      heroResize();
-      requestAnimationFrame(heroLoop);
-    }
 
     // ---- drag: user pakre to show us ke haath mein ----
     const el = hRenderer.domElement;
@@ -594,7 +759,7 @@ window.addEventListener('sa:demo', function (e) {
     hRot.rotation.x = userRotX + (reduced ? 0 : Math.sin(t * 0.35) * 0.03);
 
     // exploded positions + halki float
-    const D = 0.36 * hLocalH;
+    const D = activeExplodeF * hLocalH * activeExplode;
     const floatAmp = reduced ? 0 : (0.25 + 0.75 * explodeF);
     for (let i = 0; i < hPieces.length; i++) {
       const p = hPieces[i];

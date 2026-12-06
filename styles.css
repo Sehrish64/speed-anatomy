@@ -948,3 +948,48 @@ html[data-theme="light"] .zoomov-card { box-shadow: 0 24px 60px rgba(29, 26, 23,
   opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease;
 }
 #openToast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- preview: footer contact envelope icon ---------- */
+footer .contact-line .contact-ico { vertical-align: -2px; margin-right: 6px; }
+
+/* =====================================================================
+   PREVIEW (Dec 2026) — FULL-WIDTH + SPEED layout pass (Sehrish ki demand:
+   page centre mein tang na ho, poori screen par phaile; padding har
+   section mein consistent). Ye block aakhir mein hai taake purani
+   560px wali rules ko override kare.
+   ===================================================================== */
+html, body { overflow-x: clip; }
+
+/* content column: fluid, generous max — desktop par bhara hua, mobile par perfect */
+.wrap { max-width: 1120px; padding: 12px clamp(14px, 4vw, 44px) 34px; }
+.kbc-wrap { max-width: 1120px; padding: 14px clamp(14px, 4vw, 44px) 44px; }
+
+/* hero 3D stage: edge-to-edge full-bleed (text column ke andar rehta hai) */
+.hero-show {
+  width: 100vw; margin-left: calc(50% - 50vw);
+  border-radius: 0;
+}
+#heroGl { height: min(96vw, 470px); }
+
+/* game stage + type surface: wide screen par thoda aur saans */
+#gl { height: min(118vw, 560px); }
+.type-surface { max-width: 640px; }
+
+/* upar wala panel: selected part saaf pehchana jaye (gold kinara) */
+.strip-item { transition: border-color .2s ease, box-shadow .2s ease, transform .12s ease; }
+.strip-item.active {
+  border-color: var(--cream);
+  box-shadow: 0 0 0 1.5px var(--cream) inset, 0 6px 18px rgba(242, 227, 161, .14);
+}
+.strip-item.active .strip-name { color: var(--cream); }
+/* SVG poster thumbs centre mein saaf baithein */
+.strip-thumb { display: flex; align-items: center; justify-content: center; }
+.strip-thumb > svg { flex: none; }
+
+/* desktop par hero type thoda aur bara, stats ko saans */
+@media (min-width: 900px) {
+  .hero { padding-top: 34px; }
+  .hero-sub { font-size: 1.06rem; }
+  .strip-item { flex-basis: 122px; width: 122px; }
+  .strip-thumb { height: 88px; }
+}
