@@ -6,7 +6,7 @@
 // Touch: one finger rotate, pinch zoom (OrbitControls).
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
+import { OBJLoader } from './glb-loader.js';
 
 // part id (heart.js ke HEART_PARTS walay ids) -> OBJ file in models-heart/
 const HEART_FILES = {

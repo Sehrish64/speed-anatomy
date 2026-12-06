@@ -13,7 +13,7 @@
 // forebrain ki taraf rakhe hain.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
+import { OBJLoader } from './glb-loader.js';
 
 // context model files (models-nerves/) — sab aik hi coordinate space mein
 const CONTEXT_FILES = [

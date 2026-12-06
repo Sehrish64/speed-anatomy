@@ -6,7 +6,7 @@
 // Touch: one finger rotate, pinch zoom (OrbitControls).
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
+import { OBJLoader } from './glb-loader.js';
 
 // bone id (data.js ke MUSCLES walay ids) -> OBJ file in models-muscles/
 const MUSCLE_FILES = {
