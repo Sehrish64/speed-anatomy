@@ -104,8 +104,8 @@ body {
 .bone-btn:active { transform: scale(.96); }
 .bone-btn-head { width: 88px; height: 44px; }
 .bone-btn-head .bone-txt { font-size: .95rem; }
-.bone-btn-hero { width: 82%; height: 66px; margin: 24px auto 0; }
-.bone-btn-hero .bone-txt { font-size: 1.26rem; }
+.bone-btn-hero { width: 50%; height: 44px; margin: 20px auto 0; }
+.bone-btn-hero .bone-txt { font-size: .98rem; }
 @media (prefers-reduced-motion: reduce) {
   #mascotSvg, .bone-btn, .caret { animation: none; }
 }
@@ -502,8 +502,8 @@ footer button {
   font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
 }
 .kbc-best b { color: #f2d06b; font-size: .95rem; }
-.kbc-start-btn { width: min(84%, 330px); height: 62px; margin: 20px auto 0; }
-.kbc-start-btn .bone-txt { font-size: 1.18rem; }
+.kbc-start-btn { width: min(54%, 215px); height: 44px; margin: 16px auto 0; }
+.kbc-start-btn .bone-txt { font-size: .95rem; }
 .kbc-rules { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 16px; line-height: 1.5; }
 .kbc-rules b { color: #f2d06b; }
 .kbc-home-btn { display: block; margin: 14px auto 0; }
