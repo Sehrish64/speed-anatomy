@@ -76,6 +76,53 @@
 
   
 
+  <!-- ================= TOPIC LIKHO, SAMAJH LO (topic.js) =================
+       Student koi topic likhe — explanation (asaan alfaaz), awaz ke
+       teen controls (Suno / Pause / Mute) aur usi topic ka test. -->
+  <section class="topic" id="topicSection" aria-label="Topic Likho, Samajh Lo — topic search">
+    <p class="strip-eyebrow">Naya · Topic search</p>
+    <h2 class="strip-title">Topic Likho, <em>Samajh Lo</em></h2>
+    <p class="topic-sub">Koi bhi topic likho — maslan <b>heart</b>, <b>aorta</b> ya <b>frontal bone</b>. Asaan alfaaz mein explanation milegi, sun bhi sakoge, aur phir usi topic ka chhota sa test bhi hoga.</p>
+    <form class="topic-form" id="topicForm">
+      <input id="topicInput" type="text" placeholder="Topic likho… (heart, skull, aorta)" autocomplete="off" aria-label="Topic likho">
+      <button type="submit" class="topic-go">Samjhao</button>
+    </form>
+    <div class="topic-panel" id="topicPanel" hidden>
+      <div class="topic-head">
+        <h3 id="tpTitle"></h3>
+        <span class="topic-part" id="tpPart"></span>
+      </div>
+      <div class="topic-lines" id="tpLines"></div>
+      <div class="topic-voice" role="group" aria-label="Awaz ke controls">
+        <button type="button" id="tpListen" class="tp-btn tp-listen">▶ Suno</button>
+        <button type="button" id="tpPause" class="tp-btn" disabled>⏸ Pause</button>
+        <button type="button" id="tpMute" class="tp-btn" disabled>🔇 Mute</button>
+      </div>
+      <p class="topic-voice-msg" id="tpVoiceMsg" role="status"></p>
+      <button type="button" id="tpTestBtn" class="topic-test-btn">Test Lo — 5 sawal →</button>
+      <div class="topic-quiz" id="topicQuiz" hidden>
+        <div class="kbc-hud">
+          <span class="kbc-qnum" id="tpQNum">Sawal 1 / 5</span>
+          <span class="kbc-score" id="tpScore">Score 0</span>
+        </div>
+        <p class="kbc-question" id="tpQuestion"></p>
+        <div class="kbc-options" id="tpOptions"></div>
+        <p class="kbc-msg" id="tpMsg"></p>
+        <div class="topic-quiz-end" id="tpQuizEnd" hidden>
+          <p class="topic-final" id="tpFinalScore"></p>
+          <div class="topic-end-btns">
+            <button type="button" id="tpRetry" class="tp-btn">Dobara koshish</button>
+            <button type="button" id="tpCloseQuiz" class="tp-btn">Band karo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="topic-nomatch" id="topicNoMatch" hidden>
+      <p class="topic-nomatch-txt">Ye topic abhi nahi mila. Ye topics available hain — kisi par tap karo, explanation khul jayegi:</p>
+      <div class="topic-chips" id="topicChips"></div>
+    </div>
+  </section>
+
   <section class="strip" id="partsStrip" aria-label="Body parts — live chhote previews">
     <p class="strip-eyebrow">Body parts · live 3D</p>
     <h2 class="strip-title">Part chuno, <em>zoom karke</em> labels dekho</h2>
@@ -542,6 +589,7 @@
 <script src="data.js"></script>
 <script src="app.js"></script>
 <script src="quiz.js"></script>
+<script src="topic.js"></script>
 <script>
   // 2D / 3D mode toggle — quiz, progress (Leitner) aur XP dono modes mein shared hain.
   (function () {

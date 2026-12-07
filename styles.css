@@ -1000,3 +1000,69 @@ html, body { overflow-x: clip; }
   .strip-item { flex-basis: 122px; width: 122px; }
   .strip-thumb { height: 88px; }
 }
+
+/* ================= TOPIC LIKHO, SAMAJH LO (topic.js) =================
+   Topic search: explanation panel + awaz controls + 5-sawal test.
+   Rang site ke apne variables se — dark/light dono themes mein theek. */
+.topic { margin-top: 30px; }
+.topic-sub { color: var(--muted); font-size: .94rem; line-height: 1.5; margin-top: 6px; max-width: 560px; }
+.topic-sub b { color: var(--ink); }
+.topic-form { display: flex; gap: 8px; margin-top: 14px; }
+.topic-form input {
+  flex: 1; min-width: 0; padding: 13px 14px; font-size: 1rem;
+  color: var(--ink); background: var(--panel); border: 1.5px solid var(--line);
+  border-radius: 14px; outline: none; font-family: inherit;
+}
+.topic-form input:focus { border-color: var(--amber); }
+.topic-go {
+  flex: none; padding: 13px 18px; font-size: .98rem; font-weight: 800;
+  color: #fff; background: var(--amber); border: 0; border-radius: 14px;
+  cursor: pointer; font-family: 'Baloo 2', system-ui, sans-serif;
+}
+.topic-go:active { transform: scale(.97); }
+.topic-panel {
+  margin-top: 16px; background: var(--panel); border: 1.5px solid var(--line);
+  border-radius: 18px; padding: 18px 16px;
+}
+.topic-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.topic-head h3 { font-family: 'Baloo 2', system-ui, sans-serif; font-size: 1.45rem; line-height: 1.15; }
+.topic-part {
+  font-family: var(--mono); font-size: .68rem; font-weight: 700; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--cream);
+  border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px;
+}
+.topic-lines { margin-top: 10px; }
+.topic-lines p { font-size: 1rem; line-height: 1.55; margin-top: 5px; }
+.topic-lines p.tp-urdu { color: var(--cream); }
+.topic-voice { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+.tp-btn {
+  padding: 11px 15px; font-size: .95rem; font-weight: 700; cursor: pointer;
+  color: var(--ink); background: var(--panel2); border: 1.5px solid var(--line);
+  border-radius: 12px; font-family: inherit;
+}
+.tp-btn:active { transform: scale(.97); }
+.tp-btn:disabled { opacity: .38; pointer-events: none; }
+.tp-btn.tp-listen { background: var(--amber); border-color: var(--amber); color: #fff; }
+.tp-btn.tp-on { border-color: var(--cream); color: var(--cream); }
+.topic-voice-msg { color: var(--muted); font-size: .85rem; min-height: 1.1em; margin-top: 8px; }
+.topic-test-btn {
+  margin-top: 12px; width: 100%; padding: 13px; font-size: 1rem; font-weight: 800;
+  color: #06231e; background: var(--teal); border: 0; border-radius: 14px;
+  cursor: pointer; font-family: 'Baloo 2', system-ui, sans-serif;
+}
+.topic-test-btn:active { transform: scale(.98); }
+.topic-quiz { margin-top: 16px; border-top: 1.5px dashed var(--line); padding-top: 14px; }
+.topic-final { font-family: 'Baloo 2', system-ui, sans-serif; font-size: 1.25rem; margin-top: 12px; }
+.topic-end-btns { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.topic-nomatch {
+  margin-top: 16px; background: var(--panel); border: 1.5px dashed var(--line);
+  border-radius: 18px; padding: 16px;
+}
+.topic-nomatch-txt { line-height: 1.5; }
+.topic-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.topic-chip {
+  padding: 10px 14px; font-size: .95rem; font-weight: 700; cursor: pointer;
+  color: var(--ink); background: var(--panel2); border: 1.5px solid var(--line);
+  border-radius: 999px; font-family: inherit;
+}
+.topic-chip:active { transform: scale(.96); border-color: var(--amber); }
