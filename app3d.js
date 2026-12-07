@@ -451,6 +451,7 @@ window.addEventListener('sa:demo', function (e) {
   const T_ASSEMBLED = 2.8, T_MOVE = 1.6, T_FOCUS = 2.3;
   let phase = 'assembled', phaseT = 0, tourIdx = -1;
   let explodeF = 0, focusId = null, focusMeshes = [], focusMarkerObjs = [];
+  let focusHold = false; // topic search (topic.js) ek structure ko focus par rok sakta hai
 
   // rotation: auto + user drag (user jeet-ta hai)
   let autoRotY = 0.5, userRotY = 0, userRotX = 0;
@@ -741,11 +742,47 @@ window.addEventListener('sa:demo', function (e) {
   }
 
   function showPart(key) {
+    focusHold = false; // strip se part badla to topic-search wala hold khatam
     if (!HERO_PARTS[key] || key === activeKey) return;
     if (parts[key] && parts[key].ready) attachPart(key);
     else loadPart(key, function () { attachPart(key); });
   }
   window.SA_HERO_PART = showPart;
+
+  // ---- "Topic Likho, Samajh Lo" (topic.js) ke liye hooks ----
+  // Label data (har part ke structures: naam + hint) aur tour lists
+  // bahar bhi do, taake topic search is file ko chhede baghair kaam kare.
+  window.SA_PART_INFO = {};
+  window.SA_PART_TOUR = {};
+  Object.keys(HERO_PARTS).forEach(function (k) {
+    window.SA_PART_INFO[k] = HERO_PARTS[k].info;
+    window.SA_PART_TOUR[k] = HERO_PARTS[k].tour;
+  });
+  // Ek structure ko focus par HOLD karo: part load/attach hota hai, wo
+  // structure highlight rehta hai aur auto tour wahan ruk jata hai —
+  // jab tak SA_HERO_RELEASE na bulaya jaye (ya user strip se part badle).
+  window.SA_HERO_FOCUS = function (key, id) {
+    if (!HERO_PARTS[key]) return;
+    if (!hRenderer) initHero();
+    focusHold = true;
+    const apply = function () {
+      if (activeKey !== key) return;
+      phase = 'tour'; phaseT = 0;
+      tourIdx = TOUR.indexOf(id);
+      setHeroFocus(id); lblInit = false;
+    };
+    document.querySelectorAll('[data-hero-part]').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-hero-part') === key);
+    });
+    if (parts[key] && parts[key].ready) { attachPart(key); apply(); }
+    else loadPart(key, function () { attachPart(key); apply(); });
+  };
+  window.SA_HERO_RELEASE = function () {
+    if (!focusHold) return;
+    focusHold = false;
+    phase = 'assembling'; phaseT = 0;
+    setHeroFocus(null);
+  };
 
   // strip (upar wala panel) ke buttons — page change NAHI, yahi swap
   document.querySelectorAll('[data-hero-part]').forEach(function (btn) {
@@ -879,7 +916,16 @@ window.addEventListener('sa:demo', function (e) {
     if (!dragging) {
       idleT += dt;
       if (idleT > 0.6) {
-        advance(dt);
+        if (focusHold) {
+          // Topic search ka focus hold: timeline aage NAHI barhti —
+          // sirf explode naram andaz mein apni jagah par aa jata hai,
+          // taake highlight wala structure saaf dikhta rahe.
+          const tgt = activeExplode ? 1 : 0;
+          explodeF += (tgt - explodeF) * Math.min(1, dt * 3.4);
+          if (Math.abs(tgt - explodeF) < 0.001) explodeF = tgt;
+        } else {
+          advance(dt);
+        }
         autoRotY += dt * (reduced ? 0.1 : 0.22) * (phase === 'tour' ? 0.55 : 1);
       }
     }
