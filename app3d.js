@@ -24,6 +24,31 @@ const BONE_FILES = {
 const wrap = document.getElementById('gl');
 const loadingEl = document.getElementById('glLoading');
 
+// WebGL na mile (Brave Shields ki fingerprinting protection, kisi app ke
+// andar wala webview, ya GPU context loss) to viewer khaamoshi se hamesha
+// ke liye "load ho rahi hai…" par na atka rahe — pehle check karo, fail
+// ho to saaf Roman Urdu paighaam dikhao.
+const WEBGL_FALLBACK_MSG = '3D is browser mein band hai — page ko Chrome mein kholein, ya Brave Shields mein fingerprinting allow karein';
+function webglOK() {
+  try { return !!document.createElement('canvas').getContext('webgl2'); } catch (e) { return false; }
+}
+function makeRenderer() {
+  if (!webglOK()) return null;
+  try { return new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { return null; }
+}
+function showWebglFallback(box) {
+  if (!box) return;
+  let el = box.querySelector('.sa-webgl-fallback');
+  if (!el) {
+    el = document.createElement('div');
+    el.className = 'sa-webgl-fallback';
+    el.style.cssText = 'position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;color:#f3ead8;font-weight:700;font-size:.95rem;line-height:1.55;pointer-events:none;';
+    if (window.getComputedStyle(box).position === 'static') box.style.position = 'relative';
+    box.appendChild(el);
+  }
+  el.textContent = WEBGL_FALLBACK_MSG;
+}
+
 let started = false;       // scene built
 let active = false;        // 3D mode currently visible
 let renderer, scene, camera, controls, clock;
@@ -76,7 +101,12 @@ function init() {
   if (started) return;
   started = true;
 
-  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer = makeRenderer();
+  if (!renderer) {
+    started = false; // mode toggle dobara try kar sake
+    if (loadingEl) loadingEl.textContent = WEBGL_FALLBACK_MSG;
+    return;
+  }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setClearColor(0x000000, 0); // transparent — skull floats on the page's dark stage
   wrap.appendChild(renderer.domElement);
@@ -263,6 +293,7 @@ function loop() {
 window.SA3D = {
   show: function () {
     init();
+    if (!renderer) return; // WebGL band — fallback paighaam lag chuka, loop mat chalao
     active = true;
     if (controls) controls.autoRotate = !!window.SA_DEMO_ACTIVE;
     resize();
@@ -377,7 +408,7 @@ window.addEventListener('sa:demo', function (e) {
   }
   const HERO_PARTS = {
     skull: {
-      dir: 'models', files: BONE_FILES, flip: false, fit: 3.3, explodeF: 0.36,
+      dir: 'models', files: BONE_FILES, flip: false, fit: 3.05, explodeF: 0.36,
       info: infoMap(typeof BONES !== 'undefined' ? BONES : null),
       tour: ['frontal', 'parietal', 'temporal', 'zygomatic', 'maxilla',
         'mandible', 'nasal', 'occipital', 'sphenoid', 'ethmoid', 'lacrimal']
@@ -419,7 +450,7 @@ window.addEventListener('sa:demo', function (e) {
   // timeline
   const T_ASSEMBLED = 2.8, T_MOVE = 1.6, T_FOCUS = 2.3;
   let phase = 'assembled', phaseT = 0, tourIdx = -1;
-  let explodeF = 0, focusId = null, focusMeshes = [];
+  let explodeF = 0, focusId = null, focusMeshes = [], focusMarkerObjs = [];
 
   // rotation: auto + user drag (user jeet-ta hai)
   let autoRotY = 0.5, userRotY = 0, userRotX = 0;
@@ -428,15 +459,89 @@ window.addEventListener('sa:demo', function (e) {
   // label smoothing
   let lblX = 0, lblY = 0, lblInit = false;
 
-  function heroMat() {
-    return new THREE.MeshStandardMaterial({ color: 0xf6f0e0, roughness: 0.62, metalness: 0 });
+  // Panel ke ASAL rang — har section ke apne *3d.js ke PART_COLORS se liye
+  // gaye hain. Ek hi flat rang NAHI: har andar ki structure ka apna natural
+  // rang hai — dil ki sharyanein garam laal, ragein (vena cava / pulmonary)
+  // neeli, chambers gehre laal-bhoore ke alag shades, valves halke gore;
+  // dimagh ke lobes halke mukhtalif gulaabi-bhoore, white matter sab se
+  // halka, brainstem/cerebellum zara gehre. Jo part is list mein nahi
+  // (skull / hand / cage) wo haddi wala ivory (0xf6f0e0) rehta hai.
+  const PANEL_COLORS = {
+    heart: { base: 0xaa2c31, rough: 0.58, map: {
+      'right-atrium': 0xa52a30, 'left-atrium': 0xb03138,
+      'right-ventricle': 0xa3272d, 'left-ventricle': 0xb23439,
+      'aorta': 0xc23a2e, 'pulmonary-trunk': 0x6673a8,
+      'superior-vena-cava': 0x5d6cae, 'inferior-vena-cava': 0x5d6cae,
+      'tricuspid-valve': 0xd6c2a0, 'mitral-valve': 0xd6c2a0,
+      'aortic-valve': 0xd6c2a0, 'pulmonary-valve': 0xd6c2a0 } },
+    brain: { base: 0xd9a08c, rough: 0.6, map: {
+      'frontal-lobe': 0xdaa48e, 'parietal-lobe': 0xd69e88,
+      'temporal-lobe': 0xdba78f, 'occipital-lobe': 0xd29a84,
+      'limbic-lobe': 0xcd937c, 'insula': 0xc98f76,
+      'white-matter': 0xe6c3ab, 'hypothalamus': 0xc98a70,
+      'midbrain': 0xcf9a80, 'pons': 0xcf9a80, 'medulla-oblongata': 0xcf9a80,
+      'cerebellum': 0xd09a7e } },
+    arteries: { base: 0xbf2f2c, rough: 0.5, map: {
+      'aorta': 0xc93a30, 'pulmonary': 0x6673a8 } },
+    muscles: { base: 0x8f2f27, rough: 0.58, map: { 'platysma': 0x9a362c } },
+    // nerves ka __ctx = brainstem + cerebellum — dimagh ke neeche wale
+    // rang (gulaabi-bhoora); peele markers is par baithte hain.
+    nerves: { base: 0xcf9a80, rough: 0.6, map: {} }
+  };
+  function panelColorFor(key, boneId) {
+    const c = PANEL_COLORS[key];
+    if (!c) return 0xf6f0e0;
+    return c.map[boneId] !== undefined ? c.map[boneId] : c.base;
+  }
+
+  function heroMat(key, boneId) {
+    const c = PANEL_COLORS[key];
+    return new THREE.MeshStandardMaterial({
+      color: panelColorFor(key, boneId),
+      roughness: c ? c.rough : 0.62, metalness: 0
+    });
   }
 
   function setHeroFocus(id) {
-    focusId = id; focusMeshes = [];
+    focusId = id; focusMeshes = []; focusMarkerObjs = [];
     Object.keys(hByBone).forEach(function (bid) {
       const isT = bid === id;
       hByBone[bid].forEach(function (p) {
+        if (p.marker) {
+          // Cranial Nerve markers: SELECTED nerve har haal mein WAZEH
+          // alag dikhna chahiye (Sehrish ki shikayat: sab peele gole ek
+          // jaise lagte thay, chuna hua khara nahi hota tha). Is liye:
+          // selected = bara (1.6x, pulse ke saath) + SAFED rang + tez
+          // peeli emissive chamak + safed halo; baqi markers = chhote
+          // (0.78x) + halke gehre peele + aadhe ghayab (opacity .5).
+          // Koi focus na ho to sab barabar chamkeele peele (purana hal).
+          const halo = p.obj.getObjectByName('saHalo');
+          p.meshes.forEach(function (m) {
+            if (!id) {
+              p.obj.scale.setScalar(1);
+              if (halo) halo.visible = false;
+              m.material.color.setHex(0xffd21f);
+              m.material.emissive.setHex(0x000000); m.material.emissiveIntensity = 0;
+              m.material.transparent = false; m.material.opacity = 1;
+            } else if (isT) {
+              p.obj.scale.setScalar(1.6);
+              if (halo) halo.visible = true;
+              m.material.color.setHex(0xffffff);
+              m.material.emissive.setHex(0xffd21f); m.material.emissiveIntensity = 1.1;
+              m.material.transparent = false; m.material.opacity = 1;
+              focusMeshes.push(m);
+              if (focusMarkerObjs.indexOf(p.obj) < 0) focusMarkerObjs.push(p.obj);
+            } else {
+              p.obj.scale.setScalar(0.78);
+              if (halo) halo.visible = false;
+              m.material.color.setHex(0x8f711f);
+              m.material.emissive.setHex(0x000000); m.material.emissiveIntensity = 0;
+              m.material.transparent = true; m.material.opacity = 0.5;
+            }
+            m.material.needsUpdate = true;
+          });
+          return;
+        }
         p.meshes.forEach(function (m) {
           if (!id) {
             m.material.color.setHex(m.userData.baseColor !== undefined ? m.userData.baseColor : 0xf6f0e0);
@@ -518,7 +623,11 @@ window.addEventListener('sa:demo', function (e) {
         loader.load(cfg.dir + '/' + file, function (obj) {
           const meshes = [];
           obj.traverse(function (child) {
-            if (child.isMesh) { child.material = heroMat(); meshes.push(child); }
+            if (child.isMesh) {
+              child.material = heroMat(key, boneId);
+              child.userData.baseColor = panelColorFor(key, boneId);
+              meshes.push(child);
+            }
           });
           const cbox = new THREE.Box3().setFromObject(obj); // parentless = local (shared BP3D space)
           const piece = {
@@ -558,14 +667,30 @@ window.addEventListener('sa:demo', function (e) {
       const geo = new THREE.SphereGeometry(cfg.markers.radius, 20, 14);
       Object.keys(cfg.markers.pos).forEach(function (id) {
         const p0 = cfg.markers.pos[id];
-        const mat = new THREE.MeshStandardMaterial({ color: cfg.markers.baseColor, roughness: 0.45, metalness: 0 });
+        // Markers = label pins: hamesha chamkeela peela (0xffd21f) —
+        // registry wala baseColor (grey-bhoora) jaan-bujh kar NAHI liya,
+        // usi ki wajah se markers label ke paas dikhai nahi dete thay.
         [-1, 1].forEach(function (sgn) {
+          // har sphere ka APNA material — pehle sab ek shared material
+          // tha, is liye ek marker ka rang badalna sab ko badal deta tha.
+          const mat = new THREE.MeshStandardMaterial({ color: 0xffd21f, roughness: 0.45, metalness: 0 });
           const s = new THREE.Mesh(geo, mat);
-          s.userData.baseColor = cfg.markers.baseColor;
+          s.userData.baseColor = 0xffd21f;
+          s.userData.isMarker = true;
+          // safed halo gole — sirf selected marker par dikhta hai
+          // (setHeroFocus isay on/off karta hai, heroLoop pulse deta hai)
+          const halo = new THREE.Mesh(
+            new THREE.SphereGeometry(cfg.markers.radius * 1.65, 20, 14),
+            new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false })
+          );
+          halo.name = 'saHalo';
+          halo.visible = false;
+          s.add(halo);
           s.position.set(p0[0] * sgn, p0[1], p0[2]);
           part.model.add(s);
           const piece = {
             obj: s, boneId: id, meshes: [s], marker: true,
+            basePos: new THREE.Vector3(p0[0] * sgn, p0[1], p0[2]),
             centroid: new THREE.Vector3(p0[0] * sgn, p0[1], p0[2]),
             dir: new THREE.Vector3(0, 0, 1), dist: 0, phase: Math.random() * Math.PI * 2
           };
@@ -583,7 +708,7 @@ window.addEventListener('sa:demo', function (e) {
     const box = new THREE.Box3().setFromObject(part.group);
     const wcentre = box.getCenter(new THREE.Vector3());
     const wsize = box.getSize(new THREE.Vector3());
-    part.scale = (cfg.fit || 2.55) / (wsize.y || 1); // har section ke apne hero wala fit (skull 3.3, baqi 2.55)
+    part.scale = (cfg.fit || 2.55) / (wsize.y || 1); // har section ke apne hero wala fit (skull 3.05, baqi 2.55)
     part.pos.copy(wcentre); // attach par group.position = -centre
     part.explodeF = cfg.explodeF != null ? cfg.explodeF : 0.2; // skull hero 0.36, baqi sections 0.20 (un ke apne heroes ki tarah)
     part.ready = true;
@@ -634,7 +759,8 @@ window.addEventListener('sa:demo', function (e) {
   });
 
   function initHero() {
-    hRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    hRenderer = makeRenderer();
+    if (!hRenderer) { showWebglFallback(heroBox); return; }
     hRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
     hRenderer.setClearColor(0x000000, 0);
     heroWrap.appendChild(hRenderer.domElement);
@@ -642,6 +768,11 @@ window.addEventListener('sa:demo', function (e) {
     hScene = new THREE.Scene();
     hCamera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
     hCamera.position.set(0.7, 0.4, 5.6);
+    // lookAt zaroori hai: is ke baghair camera seedha -Z dekhta hai aur
+    // model frame mein 0.4 unit neeche baithta hai — khopri ki thuddi
+    // stage ke neeche wale kinare se kat jati thi (Play button ke neeche
+    // chhupti hui lagti thi). Ab model frame ke beech mein hai.
+    hCamera.lookAt(0, 0, 0);
 
     hScene.add(new THREE.HemisphereLight(0xffffff, 0x8a7a5f, 0.95));
     const key = new THREE.DirectionalLight(0xffffff, 1.6);
@@ -763,6 +894,11 @@ window.addEventListener('sa:demo', function (e) {
     const floatAmp = reduced ? 0 : (0.25 + 0.75 * explodeF);
     for (let i = 0; i < hPieces.length; i++) {
       const p = hPieces[i];
+      // marker spheres ki jagah un ke position mein band hai (geometry
+      // origin par hai) — explode/float wala overwrite unhein model ke
+      // centre mein phenk deta tha aur wo mesh ke andar ghayab ho jate
+      // thay. Marker hamesha apni asal jagah par rahe.
+      if (p.marker) { p.obj.position.copy(p.basePos); continue; }
       const amp = D * (0.55 + 0.45 * (p.dist / hMaxDist)) * explodeF;
       p.obj.position.copy(p.dir).multiplyScalar(amp);
       p.obj.position.z += Math.sin(t * 0.9 + p.phase) * 0.016 * hLocalH * floatAmp;
@@ -772,7 +908,19 @@ window.addEventListener('sa:demo', function (e) {
     // focus haddi ki saans leti hui yellow chamak
     if (focusId) {
       const pulse = 0.26 + 0.13 * (0.5 + 0.5 * Math.sin(t * 3.2));
-      for (let i = 0; i < focusMeshes.length; i++) focusMeshes[i].material.emissiveIntensity = pulse;
+      for (let i = 0; i < focusMeshes.length; i++) {
+        // selected nerve marker ki chamak haddi se kahin tez pulse kare
+        focusMeshes[i].material.emissiveIntensity = focusMeshes[i].userData.isMarker
+          ? 0.85 + 0.55 * (0.5 + 0.5 * Math.sin(t * 3.2)) : pulse;
+      }
+      // selected marker ka size + halo bhi saans le — phone par foran nazar aaye
+      const mp = 0.5 + 0.5 * Math.sin(t * 3.2);
+      for (let i = 0; i < focusMarkerObjs.length; i++) {
+        const o = focusMarkerObjs[i];
+        o.scale.setScalar(1.6 + 0.16 * mp);
+        const halo = o.getObjectByName('saHalo');
+        if (halo) halo.material.opacity = 0.16 + 0.16 * mp;
+      }
     }
 
     hRenderer.render(hScene, hCamera);

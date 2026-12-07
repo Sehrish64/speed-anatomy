@@ -64,6 +64,17 @@ const SETS = {
 };
 const REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
+// WebGL na mile (Brave Shields / in-app webview / GPU context loss) to
+// mini preview khaamosh na rahe — naam wale label par saaf paighaam aaye.
+const WEBGL_FALLBACK_MSG = '3D is browser mein band hai — page ko Chrome mein kholein, ya Brave Shields mein fingerprinting allow karein';
+function webglOK() {
+  try { return !!document.createElement('canvas').getContext('webgl2'); } catch (e) { return false; }
+}
+function makeRenderer() {
+  if (!webglOK()) return null;
+  try { return new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { return null; }
+}
+
 function boneName(setKey, id) {
   const list = setKey === 'skull'
     ? (typeof BONES !== 'undefined' ? BONES : [])
@@ -89,7 +100,19 @@ function makePreview(el) {
     pv.initing = true;
     try {
       const w = el.clientWidth || 260, h = el.clientHeight || 92;
-      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      const renderer = makeRenderer();
+      if (!renderer) {
+        // WebGL band hai — poster image ke upar naam-label ki jagah
+        // wajah saaf likh do, taake khaali ghoomta preview na lage.
+        if (label) {
+          label.textContent = WEBGL_FALLBACK_MSG;
+          label.style.opacity = '1';
+          label.style.whiteSpace = 'normal';
+          label.style.fontSize = '.52rem';
+          label.style.lineHeight = '1.35';
+        }
+        return;
+      }
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
       renderer.setSize(w, h);
       renderer.setClearColor(0x000000, 0);
