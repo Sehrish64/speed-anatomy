@@ -29,14 +29,25 @@ const BRAIN_FILES = {
   'cerebellum': ['cerebellum-1.obj', 'cerebellum-2.obj']
 };
 
-const MAT_BASE = { color: 0xf6f0e0, roughness: 0.62, metalness: 0.0 }; // warm white bone
+const MAT_BASE = { color: 0xd9a08c, roughness: 0.6, metalness: 0.0 }; // dimagh ka gulaabi-bhoora (pinkish tan)
+// asal rang — lobes gulaabi-bhoore, white matter halka, neeche ke
+// hisse (brainstem/cerebellum) zara gehre.
+const PART_COLORS = {
+  'frontal-lobe': 0xdaa48e, 'parietal-lobe': 0xd69e88,
+  'temporal-lobe': 0xdba78f, 'occipital-lobe': 0xd29a84,
+  'limbic-lobe': 0xcd937c, 'insula': 0xc98f76,
+  'white-matter': 0xe6c3ab, 'hypothalamus': 0xc98a70,
+  'midbrain': 0xcf9a80, 'pons': 0xcf9a80, 'medulla-oblongata': 0xcf9a80,
+  'cerebellum': 0xd09a7e
+};
+function colorFor(id) { return PART_COLORS[id] || MAT_BASE.color; }
 const HL_COLOR = new THREE.Color(0xffd21f);       // bright yellow — target bone
 const HL_EMISSIVE = new THREE.Color(0xffd21f);
 const GHOST_COLOR = new THREE.Color(0xa99c82);    // pale warm ghost for the rest
 
-function makeMaterial() {
+function makeMaterial(boneId) {
   return new THREE.MeshStandardMaterial({
-    color: MAT_BASE.color, roughness: MAT_BASE.roughness, metalness: MAT_BASE.metalness
+    color: colorFor(boneId), roughness: MAT_BASE.roughness, metalness: MAT_BASE.metalness
   });
 }
 
@@ -151,7 +162,7 @@ function loadPieces(loader, dir, onPiece, onDone) {
     loadPieces(loader, 'models-brain/', function (boneId, obj) {
       obj.traverse(function (child) {
         if (child.isMesh) {
-          child.material = makeMaterial();
+          child.material = makeMaterial(boneId); child.userData.baseColor = colorFor(boneId);
           boneMeshes[boneId].push(child);
         }
       });
@@ -338,8 +349,8 @@ function loadPieces(loader, dir, onPiece, onDone) {
 
   let lblX = 0, lblY = 0, lblInit = false;
 
-  function heroMat() {
-    return new THREE.MeshStandardMaterial({ color: 0xf6f0e0, roughness: 0.62, metalness: 0 });
+  function heroMat(boneId) {
+    return new THREE.MeshStandardMaterial({ color: colorFor(boneId), roughness: MAT_BASE.roughness, metalness: 0 });
   }
 
   function setHeroFocus(id) {
@@ -349,7 +360,7 @@ function loadPieces(loader, dir, onPiece, onDone) {
       hByBone[bid].forEach(function (p) {
         p.meshes.forEach(function (m) {
           if (!id) {
-            m.material.color.setHex(0xf6f0e0);
+            m.material.color.setHex(m.userData.baseColor !== undefined ? m.userData.baseColor : MAT_BASE.color);
             m.material.emissive.setHex(0x000000); m.material.emissiveIntensity = 0;
             m.material.transparent = false; m.material.opacity = 1;
           } else if (isT) {
@@ -430,7 +441,7 @@ function loadPieces(loader, dir, onPiece, onDone) {
     loadPieces(loader, 'models-brain/', function (boneId, obj) {
       const meshes = [];
       obj.traverse(function (child) {
-        if (child.isMesh) { child.material = heroMat(); meshes.push(child); }
+        if (child.isMesh) { child.material = heroMat(boneId); child.userData.baseColor = colorFor(boneId); meshes.push(child); }
       });
       const cbox = new THREE.Box3().setFromObject(obj);
       const piece = {

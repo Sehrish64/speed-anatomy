@@ -29,14 +29,20 @@ const ARTERY_FILES = {
   'anterior-tibial': ['tibial-r-1.obj', 'tibial-r-2.obj', 'tibial-r-3.obj', 'tibial-r-4.obj', 'tibial-l-1.obj', 'tibial-l-2.obj', 'tibial-l-3.obj', 'tibial-l-4.obj']
 };
 
-const MAT_BASE = { color: 0xf6f0e0, roughness: 0.62, metalness: 0.0 }; // warm white bone
+const MAT_BASE = { color: 0xbf2f2c, roughness: 0.5, metalness: 0.0 }; // sharyan ka laal (arterial red)
+// asal rang — saari sharyanein laal, aorta sab se roshan laal,
+// pulmonary trunk neela (deoxygenated khoon dil se phuphron ko).
+const PART_COLORS = {
+  'aorta': 0xc93a30, 'pulmonary': 0x6673a8
+};
+function colorFor(id) { return PART_COLORS[id] || MAT_BASE.color; }
 const HL_COLOR = new THREE.Color(0xffd21f);       // bright yellow — target bone
 const HL_EMISSIVE = new THREE.Color(0xffd21f);
 const GHOST_COLOR = new THREE.Color(0xa99c82);    // pale warm ghost for the rest
 
-function makeMaterial() {
+function makeMaterial(boneId) {
   return new THREE.MeshStandardMaterial({
-    color: MAT_BASE.color, roughness: MAT_BASE.roughness, metalness: MAT_BASE.metalness
+    color: colorFor(boneId), roughness: MAT_BASE.roughness, metalness: MAT_BASE.metalness
   });
 }
 
@@ -150,7 +156,7 @@ function loadPieces(loader, dir, onPiece, onDone) {
     loadPieces(loader, 'models-arteries/', function (boneId, obj) {
       obj.traverse(function (child) {
         if (child.isMesh) {
-          child.material = makeMaterial();
+          child.material = makeMaterial(boneId); child.userData.baseColor = colorFor(boneId);
           boneMeshes[boneId].push(child);
         }
       });
@@ -337,8 +343,8 @@ function loadPieces(loader, dir, onPiece, onDone) {
 
   let lblX = 0, lblY = 0, lblInit = false;
 
-  function heroMat() {
-    return new THREE.MeshStandardMaterial({ color: 0xf6f0e0, roughness: 0.62, metalness: 0 });
+  function heroMat(boneId) {
+    return new THREE.MeshStandardMaterial({ color: colorFor(boneId), roughness: MAT_BASE.roughness, metalness: 0 });
   }
 
   function setHeroFocus(id) {
@@ -348,7 +354,7 @@ function loadPieces(loader, dir, onPiece, onDone) {
       hByBone[bid].forEach(function (p) {
         p.meshes.forEach(function (m) {
           if (!id) {
-            m.material.color.setHex(0xf6f0e0);
+            m.material.color.setHex(m.userData.baseColor !== undefined ? m.userData.baseColor : MAT_BASE.color);
             m.material.emissive.setHex(0x000000); m.material.emissiveIntensity = 0;
             m.material.transparent = false; m.material.opacity = 1;
           } else if (isT) {
@@ -429,7 +435,7 @@ function loadPieces(loader, dir, onPiece, onDone) {
     loadPieces(loader, 'models-arteries/', function (boneId, obj) {
       const meshes = [];
       obj.traverse(function (child) {
-        if (child.isMesh) { child.material = heroMat(); meshes.push(child); }
+        if (child.isMesh) { child.material = heroMat(boneId); child.userData.baseColor = colorFor(boneId); meshes.push(child); }
       });
       const cbox = new THREE.Box3().setFromObject(obj);
       const piece = {

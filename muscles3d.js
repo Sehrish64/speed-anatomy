@@ -32,14 +32,19 @@ const MUSCLE_FILES = {
   'omohyoid': ['omohyoid-r.obj', 'omohyoid-l.obj']
 };
 
-const MAT_BASE = { color: 0xc65a48, roughness: 0.58, metalness: 0.0 }; // muscle red
+const MAT_BASE = { color: 0x8f2f27, roughness: 0.58, metalness: 0.0 }; // gehra muscle laal (deep red)
+// asal rang — saare pathay gehre laal, platysma (patli teh) zara halka.
+const PART_COLORS = {
+  'platysma': 0x9a362c
+};
+function colorFor(id) { return PART_COLORS[id] || MAT_BASE.color; }
 const HL_COLOR = new THREE.Color(0xffd21f);       // bright yellow — target bone
 const HL_EMISSIVE = new THREE.Color(0xffd21f);
 const GHOST_COLOR = new THREE.Color(0xa08a80);    // pale muted ghost for the rest
 
-function makeMaterial() {
+function makeMaterial(boneId) {
   return new THREE.MeshStandardMaterial({
-    color: MAT_BASE.color, roughness: MAT_BASE.roughness, metalness: MAT_BASE.metalness
+    color: colorFor(boneId), roughness: MAT_BASE.roughness, metalness: MAT_BASE.metalness
   });
 }
 
@@ -152,7 +157,7 @@ function loadPieces(loader, dir, onPiece, onDone) {
     loadPieces(loader, 'models-muscles/', function (boneId, obj) {
       obj.traverse(function (child) {
         if (child.isMesh) {
-          child.material = makeMaterial();
+          child.material = makeMaterial(boneId); child.userData.baseColor = colorFor(boneId);
           boneMeshes[boneId].push(child);
         }
       });
@@ -339,8 +344,8 @@ function loadPieces(loader, dir, onPiece, onDone) {
 
   let lblX = 0, lblY = 0, lblInit = false;
 
-  function heroMat() {
-    return new THREE.MeshStandardMaterial({ color: 0xc65a48, roughness: 0.58, metalness: 0 });
+  function heroMat(boneId) {
+    return new THREE.MeshStandardMaterial({ color: colorFor(boneId), roughness: MAT_BASE.roughness, metalness: 0 });
   }
 
   function setHeroFocus(id) {
@@ -350,7 +355,7 @@ function loadPieces(loader, dir, onPiece, onDone) {
       hByBone[bid].forEach(function (p) {
         p.meshes.forEach(function (m) {
           if (!id) {
-            m.material.color.setHex(0xc65a48);
+            m.material.color.setHex(m.userData.baseColor !== undefined ? m.userData.baseColor : MAT_BASE.color);
             m.material.emissive.setHex(0x000000); m.material.emissiveIntensity = 0;
             m.material.transparent = false; m.material.opacity = 1;
           } else if (isT) {
@@ -431,7 +436,7 @@ function loadPieces(loader, dir, onPiece, onDone) {
     loadPieces(loader, 'models-muscles/', function (boneId, obj) {
       const meshes = [];
       obj.traverse(function (child) {
-        if (child.isMesh) { child.material = heroMat(); meshes.push(child); }
+        if (child.isMesh) { child.material = heroMat(boneId); child.userData.baseColor = colorFor(boneId); meshes.push(child); }
       });
       const cbox = new THREE.Box3().setFromObject(obj);
       const piece = {

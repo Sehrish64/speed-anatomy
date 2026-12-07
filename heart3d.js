@@ -27,14 +27,25 @@ const HEART_FILES = {
   'inferior-vena-cava': ['inferior-vena-cava.obj']
 };
 
-const MAT_BASE = { color: 0xf6f0e0, roughness: 0.62, metalness: 0.0 }; // warm white bone
+const MAT_BASE = { color: 0xaa2c31, roughness: 0.58, metalness: 0.0 }; // dil ka gehra laal
+// asal rang — chambers laal, aorta garam laal, vena cava / pulmonary
+// trunk neelay (deoxygenated khoon), valves halke reshe-daar gore.
+const PART_COLORS = {
+  'right-atrium': 0xa52a30, 'left-atrium': 0xb03138,
+  'right-ventricle': 0xa3272d, 'left-ventricle': 0xb23439,
+  'aorta': 0xc23a2e, 'pulmonary-trunk': 0x6673a8,
+  'superior-vena-cava': 0x5d6cae, 'inferior-vena-cava': 0x5d6cae,
+  'tricuspid-valve': 0xd6c2a0, 'mitral-valve': 0xd6c2a0,
+  'aortic-valve': 0xd6c2a0, 'pulmonary-valve': 0xd6c2a0
+};
+function colorFor(id) { return PART_COLORS[id] || MAT_BASE.color; }
 const HL_COLOR = new THREE.Color(0xffd21f);       // bright yellow — target bone
 const HL_EMISSIVE = new THREE.Color(0xffd21f);
 const GHOST_COLOR = new THREE.Color(0xa99c82);    // pale warm ghost for the rest
 
-function makeMaterial() {
+function makeMaterial(boneId) {
   return new THREE.MeshStandardMaterial({
-    color: MAT_BASE.color, roughness: MAT_BASE.roughness, metalness: MAT_BASE.metalness
+    color: colorFor(boneId), roughness: MAT_BASE.roughness, metalness: MAT_BASE.metalness
   });
 }
 
@@ -147,7 +158,7 @@ function loadPieces(loader, dir, onPiece, onDone) {
     loadPieces(loader, 'models-heart/', function (boneId, obj) {
       obj.traverse(function (child) {
         if (child.isMesh) {
-          child.material = makeMaterial();
+          child.material = makeMaterial(boneId); child.userData.baseColor = colorFor(boneId);
           boneMeshes[boneId].push(child);
         }
       });
@@ -334,8 +345,8 @@ function loadPieces(loader, dir, onPiece, onDone) {
 
   let lblX = 0, lblY = 0, lblInit = false;
 
-  function heroMat() {
-    return new THREE.MeshStandardMaterial({ color: 0xf6f0e0, roughness: 0.62, metalness: 0 });
+  function heroMat(boneId) {
+    return new THREE.MeshStandardMaterial({ color: colorFor(boneId), roughness: MAT_BASE.roughness, metalness: 0 });
   }
 
   function setHeroFocus(id) {
@@ -345,7 +356,7 @@ function loadPieces(loader, dir, onPiece, onDone) {
       hByBone[bid].forEach(function (p) {
         p.meshes.forEach(function (m) {
           if (!id) {
-            m.material.color.setHex(0xf6f0e0);
+            m.material.color.setHex(m.userData.baseColor !== undefined ? m.userData.baseColor : MAT_BASE.color);
             m.material.emissive.setHex(0x000000); m.material.emissiveIntensity = 0;
             m.material.transparent = false; m.material.opacity = 1;
           } else if (isT) {
@@ -426,7 +437,7 @@ function loadPieces(loader, dir, onPiece, onDone) {
     loadPieces(loader, 'models-heart/', function (boneId, obj) {
       const meshes = [];
       obj.traverse(function (child) {
-        if (child.isMesh) { child.material = heroMat(); meshes.push(child); }
+        if (child.isMesh) { child.material = heroMat(boneId); child.userData.baseColor = colorFor(boneId); meshes.push(child); }
       });
       const cbox = new THREE.Box3().setFromObject(obj);
       const piece = {
