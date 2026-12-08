@@ -485,6 +485,15 @@ window.addEventListener('sa:demo', function (e) {
     arteries: { base: 0xbf2f2c, rough: 0.5, map: {
       'aorta': 0xc93a30, 'pulmonary': 0x6673a8 } },
     muscles: { base: 0x8f2f27, rough: 0.58, map: { 'platysma': 0x9a362c } },
+    // shoulder: haddiyan ivory, deltoid zara roshan laal, baqi cuff
+    // muscles gehre laal (apne *3d.js PART_COLORS se).
+    shoulder: { base: 0x8f2f27, rough: 0.62, map: {
+      'clavicle': 0xf6f0e0, 'scapula': 0xf6f0e0, 'humerus': 0xf6f0e0,
+      'deltoid': 0xa83a30 } },
+    // arm: haddi ivory, biceps zara roshan, brachialis zara gehra.
+    arm: { base: 0x8f2f27, rough: 0.62, map: {
+      'humerus': 0xf6f0e0, 'biceps-brachii': 0x9a362c,
+      'brachialis': 0x7e2a22 } },
     // nerves ka __ctx = brainstem + cerebellum — dimagh ke neeche wale
     // rang (gulaabi-bhoora); peele markers is par baithte hain.
     nerves: { base: 0xcf9a80, rough: 0.6, map: {} }
@@ -666,12 +675,17 @@ window.addEventListener('sa:demo', function (e) {
     // (nerves3d.js wala hi tareeqa; marker diagram nishan hai, model nahi)
     if (cfg.markers) {
       const geo = new THREE.SphereGeometry(cfg.markers.radius, 20, 14);
+      // parent wala marker (shoulder/arm): landmark aik hi taraf (RIGHT)
+      // hai — mirror NAHI, sirf aik sphere. Parent-less markers (nerves)
+      // pair mein hote hain, is liye [-1, 1] mirror rehta hai.
+      const hasParent = !!cfg.markers.parent;
       Object.keys(cfg.markers.pos).forEach(function (id) {
         const p0 = cfg.markers.pos[id];
+        const signs = hasParent ? [1] : [-1, 1];
         // Markers = label pins: hamesha chamkeela peela (0xffd21f) —
         // registry wala baseColor (grey-bhoora) jaan-bujh kar NAHI liya,
         // usi ki wajah se markers label ke paas dikhai nahi dete thay.
-        [-1, 1].forEach(function (sgn) {
+        signs.forEach(function (sgn) {
           // har sphere ka APNA material — pehle sab ek shared material
           // tha, is liye ek marker ka rang badalna sab ko badal deta tha.
           const mat = new THREE.MeshStandardMaterial({ color: 0xffd21f, roughness: 0.45, metalness: 0 });
@@ -689,11 +703,20 @@ window.addEventListener('sa:demo', function (e) {
           s.add(halo);
           s.position.set(p0[0] * sgn, p0[1], p0[2]);
           part.model.add(s);
+          // parent wala marker: explode/float mein parent mesh ke saath
+          // safar kare — is liye parent piece ki dir/dist/phase lo
+          // (nerves markers ka koi parent nahi: dir (0,0,1), dist 0,
+          // purana hal — wo hamesha apni jagah par rehte hain).
+          const parentId = hasParent ? cfg.markers.parent[id] : null;
+          const parentPiece = (parentId && part.byBone[parentId]) ? part.byBone[parentId][0] : null;
           const piece = {
             obj: s, boneId: id, meshes: [s], marker: true,
             basePos: new THREE.Vector3(p0[0] * sgn, p0[1], p0[2]),
             centroid: new THREE.Vector3(p0[0] * sgn, p0[1], p0[2]),
-            dir: new THREE.Vector3(0, 0, 1), dist: 0, phase: Math.random() * Math.PI * 2
+            dir: parentPiece ? parentPiece.dir.clone() : new THREE.Vector3(0, 0, 1),
+            dist: parentPiece ? parentPiece.dist : 0,
+            phase: parentPiece ? parentPiece.phase : Math.random() * Math.PI * 2,
+            parentPiece: parentPiece
           };
           part.pieces.push(piece);
           part.byBone[id].push(piece);
@@ -829,7 +852,7 @@ window.addEventListener('sa:demo', function (e) {
       requestAnimationFrame(heroLoop);
       // baqi parts panel order mein peeche se tayyar rakho — pehla click
       // foran swap kare, aur pehla paint in ki wajah se slow na ho.
-      const order = ['hand', 'cage', 'heart', 'brain', 'nerves', 'muscles', 'arteries'];
+      const order = ['hand', 'cage', 'heart', 'brain', 'nerves', 'muscles', 'arteries', 'shoulder', 'arm'];
       order.forEach(function (k, i) {
         setTimeout(function () { preloadSection(HERO_PARTS[k].dir); }, 800 + i * 500);
         setTimeout(function () { loadPart(k); }, 2400 + i * 700);
@@ -880,6 +903,15 @@ window.addEventListener('sa:demo', function (e) {
     tmpV.set(0, 0, 0);
     const acc = new THREE.Vector3();
     hByBone[focusId].forEach(function (p) {
+      if (p.marker) {
+        // marker sphere ka centre hi anchor hai — centroid ko
+        // localToWorld se na guzaro (sphere ki local origin us ka centre
+        // hai; centroid dobara jud kar anchor ko 2x door phenk deta tha).
+        const v = new THREE.Vector3();
+        p.obj.getWorldPosition(v);
+        acc.add(v);
+        return;
+      }
       const v = p.centroid.clone();
       p.obj.localToWorld(v);
       acc.add(v);
@@ -940,11 +972,15 @@ window.addEventListener('sa:demo', function (e) {
     const floatAmp = reduced ? 0 : (0.25 + 0.75 * explodeF);
     for (let i = 0; i < hPieces.length; i++) {
       const p = hPieces[i];
-      // marker spheres ki jagah un ke position mein band hai (geometry
-      // origin par hai) — explode/float wala overwrite unhein model ke
-      // centre mein phenk deta tha aur wo mesh ke andar ghayab ho jate
-      // thay. Marker hamesha apni asal jagah par rahe.
-      if (p.marker) { p.obj.position.copy(p.basePos); continue; }
+      // marker spheres: parent wala marker (shoulder/arm) parent mesh
+      // ke saath explode/float mein safar kare — parent ka offset
+      // basePos mein jod do. Parent-less marker (nerves) hamesha apni
+      // asal jagah par rahe (purana hal).
+      if (p.marker) {
+        p.obj.position.copy(p.basePos);
+        if (p.parentPiece) p.obj.position.add(p.parentPiece.obj.position);
+        continue;
+      }
       const amp = D * (0.55 + 0.45 * (p.dist / hMaxDist)) * explodeF;
       p.obj.position.copy(p.dir).multiplyScalar(amp);
       p.obj.position.z += Math.sin(t * 0.9 + p.phase) * 0.016 * hLocalH * floatAmp;

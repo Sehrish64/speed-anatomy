@@ -98,9 +98,29 @@
         'You can feel an artery move at your wrist — that is your pulse.'
       ],
       urdu: 'Sharyanein (arteries) dil se saaf khoon poore jism tak le jati hain.'
+    },
+    shoulder: {
+      title: 'Shoulder',
+      lines: [
+        'The shoulder is the most movable joint of the whole body.',
+        'It is a ball-and-socket joint: the ball of the arm bone sits in a shallow socket.',
+        'It has 3 bones, 6 muscles and 4 landmarks — 13 structures in all.',
+        'Four muscles (the rotator cuff) hold the ball in the socket.'
+      ],
+      urdu: 'Kandha poore jism ka sab se zyada ghoomne wala joint hai.'
+    },
+    arm: {
+      title: 'Arm',
+      lines: [
+        'The arm (upper arm) is the part from the shoulder to the elbow.',
+        'It has one bone — the humerus — and the muscles that bend and straighten the elbow.',
+        'The biceps bends the elbow. The triceps straightens it.',
+        'At the elbow there are two bumps — the epicondyles — where the forearm muscles start.'
+      ],
+      urdu: 'Baazu kandhay se kohni tak ka hissa hai.'
     }
   };
-  var PART_ORDER = ['skull', 'hand', 'cage', 'heart', 'brain', 'nerves', 'muscles', 'arteries'];
+  var PART_ORDER = ['skull', 'hand', 'cage', 'heart', 'brain', 'nerves', 'muscles', 'arteries', 'shoulder', 'arm'];
 
   // ---------- STRUCTURE explanations (beginner, 1–2 chhoti lines) ----------
   // key = part + ':' + structure id (SA_PART_INFO wala id)
@@ -211,7 +231,30 @@
     'arteries:iliac': ['Here the aorta splits into two big branches.', 'They take blood to the pelvis and the legs.'],
     'arteries:femoral': ['The big artery of the thigh.', 'It takes blood down the leg.'],
     'arteries:popliteal': ['This artery passes behind the knee.', 'Below the knee it splits into smaller arteries for the leg and foot.'],
-    'arteries:anterior-tibial': ['The artery at the front of the lower leg.', 'It runs down to the top of the foot.']
+    'arteries:anterior-tibial': ['The artery at the front of the lower leg.', 'It runs down to the top of the foot.'],
+    // ---- shoulder ----
+    'shoulder:clavicle': ['This is the collarbone — the long thin bone under your neck.', 'It joins the shoulder to the breastbone (sternum).'],
+    'shoulder:scapula': ['This is the shoulder blade — the flat triangle on your back.', 'Its famous parts are the acromion, coracoid and glenoid (below).'],
+    'shoulder:humerus': ['This is the upper-arm bone, from the shoulder to the elbow.', 'Its round top (the humeral head) sits in the shoulder socket.'],
+    'shoulder:deltoid': ['This is the shoulder-cap muscle, shaped like a round cap.', 'It lifts the arm sideways, away from the body.'],
+    'shoulder:supraspinatus': ['This is the first rotator-cuff muscle, above the scapula.', 'It starts the lift of the arm — the first few degrees come from it.'],
+    'shoulder:infraspinatus': ['This is the cuff muscle on the back of the scapula.', 'It turns the arm outward, away from the body.'],
+    'shoulder:teres-minor': ['This is the small round cuff muscle, just below infraspinatus.', 'It helps turn the arm outward.'],
+    'shoulder:subscapularis': ['This is the only cuff muscle on the front of the scapula.', 'It turns the arm inward, toward the body.'],
+    'shoulder:teres-major': ['This is the big round muscle on the back of the shoulder.', 'It pulls the arm down and back.'],
+    'shoulder:acromion': ['This is the roof of the shoulder — the top point of the scapula.', 'It is a part of the scapula, not a separate bone — the yellow pin shows its place.'],
+    'shoulder:coracoid': ['This is the beak-shaped point of the scapula, hooking forward.', 'Muscles like the biceps start from it. It is a part of the scapula — the yellow pin shows its place.'],
+    'shoulder:glenoid': ['This is the shallow socket of the scapula.', 'The ball of the arm bone sits in it, so the shoulder can turn in every direction. It is a part of the scapula.'],
+    'shoulder:humeral-head': ['This is the round ball at the top of the arm bone.', 'It sits in the glenoid socket — a ball-and-socket joint. It is a part of the humerus, not a separate bone.'],
+    // ---- arm ----
+    'arm:humerus': ['This is the upper-arm bone, from the shoulder to the elbow.', 'It is the longest and strongest bone of the arm.'],
+    'arm:biceps-brachii': ['This is the front arm muscle — it has two heads, so it is called BI-ceps.', 'It bends the elbow and helps you lift things.'],
+    'arm:triceps-brachii': ['This is the back arm muscle — it has three heads, so it is called TRI-ceps.', 'It straightens the elbow.'],
+    'arm:brachialis': ['This is the muscle under the biceps.', 'It is the true elbow bender — even stronger than the biceps at bending.'],
+    'arm:coracobrachialis': ['This is a small muscle from the coracoid point of the scapula to the arm bone.', 'It helps lift the arm forward.'],
+    'arm:anconeus': ['This is the small muscle at the back of the elbow.', 'It helps the triceps straighten the elbow.'],
+    'arm:medial-epicondyle': ['This is the bump on the inner side of the elbow.', 'The muscles that bend your fingers start from here. It is a part of the humerus — the yellow pin shows its place.'],
+    'arm:lateral-epicondyle': ['This is the bump on the outer side of the elbow.', 'The muscles that lift your wrist start from here. It is a part of the humerus — the yellow pin shows its place.']
   };
 
   // Pattern wale structures (phalanges, ribs, thoracic) — har ek ke liye
@@ -284,7 +327,9 @@
     brain: ['brain', 'dimagh', 'dimag', 'cerebrum'],
     nerves: ['cranial nerves', 'cranial nerve', 'nerves', 'nerve', 'asab'],
     muscles: ['muscles', 'muscle', 'head muscles', 'neck muscles', 'pathay', 'patthay'],
-    arteries: ['arteries', 'artery', 'sharyan', 'sharyanein', 'blood vessels']
+    arteries: ['arteries', 'artery', 'sharyan', 'sharyanein', 'blood vessels'],
+    shoulder: ['shoulder', 'kandha', 'kandhay', 'kandhe', 'shoulder joint'],
+    arm: ['arm', 'baazu', 'bazu', 'upper arm', 'baazoo']
   };
   // kuch khaas structures ke aam naam
   var STRUCT_ALIASES = [
@@ -301,7 +346,11 @@
     ['vision nerve', 'nerves', 'optic'], ['sight nerve', 'nerves', 'optic'],
     ['tongue nerve', 'nerves', 'hypoglossal'], ['zabaan wali nerve', 'nerves', 'hypoglossal'],
     ['wanderer nerve', 'nerves', 'vagus'],
-    ['shoulder blade lifter', 'muscles', 'levator-scapulae']
+    ['shoulder blade lifter', 'muscles', 'levator-scapulae'],
+    ['hansli', 'shoulder', 'clavicle'], ['collarbone', 'shoulder', 'clavicle'],
+    ['kandhay ki haddi', 'shoulder', 'scapula'], ['shoulder blade', 'shoulder', 'scapula'],
+    ['biceps', 'arm', 'biceps-brachii'], ['triceps', 'arm', 'triceps-brachii'],
+    ['kohni', 'arm', 'medial-epicondyle'], ['elbow', 'arm', 'medial-epicondyle']
   ];
 
   // ---------- label data (app3d.js se; na mile to data.js fallback) ----------

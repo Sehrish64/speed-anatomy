@@ -435,6 +435,17 @@ body.demo-on .btn-row { visibility: hidden; }
 .chip .dots .off { color: #453c31; }
 .chip.mastered { border-color: rgba(45, 212, 191, .55); color: #8df2e2; }
 
+/* ---------- About (footer ke upar) ---------- */
+.about { margin-top: 34px; }
+.about-title {
+  font-family: 'Baloo 2', system-ui, sans-serif; font-weight: 800;
+  font-size: 1.5rem; line-height: 1.15; margin-top: 6px;
+}
+.about-title em { color: var(--amber); font-style: normal; }
+.about-txt { color: var(--muted); font-size: .94rem; line-height: 1.55; margin-top: 8px; max-width: 560px; }
+.about-txt b { color: var(--ink); }
+.about-reviewer { color: var(--cream); font-size: .85rem; font-weight: 700; margin-top: 12px; }
+
 footer { margin-top: 24px; text-align: center; color: var(--muted); font-size: .78rem; line-height: 1.55; }
 footer .contact-line { display: block; margin-top: 14px; font-size: .85rem; }
 footer .contact-line a { color: var(--cream); font-weight: 700; text-decoration: none; border-bottom: 1px dotted rgba(242, 227, 161, .55); }
@@ -1059,6 +1070,11 @@ html, body { overflow-x: clip; }
   border-radius: 18px; padding: 16px;
 }
 .topic-nomatch-txt { line-height: 1.5; }
+.topic-disclaimer {
+  color: var(--muted); font-size: .78rem; line-height: 1.45;
+  margin-top: 16px; max-width: 560px;
+}
+.topic-disclaimer span { opacity: .75; }
 .topic-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .topic-chip {
   padding: 10px 14px; font-size: .95rem; font-weight: 700; cursor: pointer;
