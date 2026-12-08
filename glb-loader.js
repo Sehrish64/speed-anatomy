@@ -18,7 +18,9 @@ export const DIR_GLB = {
   'models-heart': 'models-glb/heart.glb',
   'models-muscles': 'models-glb/muscles.glb',
   'models-arteries': 'models-glb/arteries.glb',
-  'models-cage': 'models-glb/cage.glb'
+  'models-cage': 'models-glb/cage.glb',
+  'models-shoulder': 'models-glb/shoulder.glb',
+  'models-arm': 'models-glb/arm.glb'
 };
 
 const gltfLoader = new GLTFLoader();
