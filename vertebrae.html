@@ -64,6 +64,9 @@ var R=[
 {k:"S",n:"Sacrum",c:5,col:"#9b8cff",i:"S1 se S5 (5 vertebrae jo jur kar ek ho jaati hain). Triangle shape, sacral foramina, upar sacral promontory.",t:"Dono taraf ilium se sacroiliac joint banata hai, yani pelvis ka hissa hai."},
 {k:"X",n:"Coccyx",c:4,col:"#5be39a",i:"3 se 4 chhoti vertebrae jo jur jaati hain. Ise tailbone kehte hain.",t:"Kul vertebrae: 7 + 12 + 5 + 5 + 4 = 33 (coccyx 4 maan kar)."}
 ];
+function logMiss(src,q,o,a,t,good){try{var m=JSON.parse(localStorage.getItem("sa_mistakes")||"[]"),id=src+"|"+q+"|"+a,i=-1;for(var k=0;k<m.length;k++){if(m[k].id===id)i=k}
+if(!good){if(i<0)m.push({id:id,src:src,q:q,o:o,a:a,t:t,w:1,ok:0});else{m[i].w++;m[i].ok=0}}else if(i>=0){m[i].ok++;if(m[i].ok>=2)m.splice(i,1)}
+localStorage.setItem("sa_mistakes",JSON.stringify(m))}catch(e){}}
 var $=function(i){return document.getElementById(i)};
 function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 function svg(hl,tap){
@@ -126,7 +129,7 @@ var fb=document.createElement("div");
 x.o.forEach(function(o){var bt=document.createElement("button");bt.className="opt";bt.textContent=o;bt.onclick=function(){pick(bt,o,c,fb)};c.appendChild(bt)});
 c.appendChild(fb);X.appendChild(c)}
 function pick(bt,o,c,fb){
-if(S.done)return;S.done=true;var x=S.qs[S.i];var good=o===x.a;
+if(S.done)return;S.done=true;var x=S.qs[S.i];var good=o===x.a;if(!x.hl)logMiss("Reerh ki Haddi",x.q,x.o,x.a,x.t,good);
 var all=c.querySelectorAll(".opt");for(var i=0;i<all.length;i++){if(all[i].textContent===x.a)all[i].className="opt ok"}
 if(good){S.ok++;S.st++;S.xp+=10+Math.min(S.st-1,5)*2}else{bt.className="opt bad";S.st=0}
 var t=document.createElement("div");t.className="tip";t.textContent=(good?"Sahi! ":"Galat. Sahi jawab: "+x.a+". ")+x.t;fb.appendChild(t);

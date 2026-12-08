@@ -72,6 +72,9 @@ var D=[
 {n:"Mandibular foramen",b:"Mandible",a:"Inferior alveolar nerve (V3) aur vessels",q:"Neeche ke daanton ki nerve jabde mein kahan se dakhil hoti hai?",t:"Dentist yahan inferior alveolar nerve block deta hai.",k:["V3"]},
 {n:"Foramen lacerum",b:"Sphenoid, temporal, occipital ka milap",a:"Koi bada structure poora nahi guzarta (ICA sirf upar se guzarti hai)",q:"Kaunsa foramen zinda insaan mein cartilage se bhara hota hai?",t:"Naam lacerum = phata hua, lekin zinda mein cartilage se band hota hai.",k:["ICA"]}
 ];
+function logMiss(src,q,o,a,t,good){try{var m=JSON.parse(localStorage.getItem("sa_mistakes")||"[]"),id=src+"|"+q+"|"+a,i=-1;for(var k=0;k<m.length;k++){if(m[k].id===id)i=k}
+if(!good){if(i<0)m.push({id:id,src:src,q:q,o:o,a:a,t:t,w:1,ok:0});else{m[i].w++;m[i].ok=0}}else if(i>=0){m[i].ok++;if(m[i].ok>=2)m.splice(i,1)}
+localStorage.setItem("sa_mistakes",JSON.stringify(m))}catch(e){}}
 var $=function(i){return document.getElementById(i)};
 function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 function mk(d,type){
@@ -106,7 +109,7 @@ var bt=document.createElement("button");bt.className="opt";bt.textContent=o;
 bt.onclick=function(){pick(bt,o,c,fb)};c.appendChild(bt)});
 c.appendChild(fb);Q.appendChild(c)}
 function pick(bt,o,c,fb){
-if(S.done)return;S.done=true;var x=S.qs[S.i];var good=o===x.ans;
+if(S.done)return;S.done=true;var x=S.qs[S.i];var good=o===x.ans;logMiss("Foramina",x.q,x.o,x.ans,x.d.t,good);
 var all=c.querySelectorAll(".opt");
 for(var i=0;i<all.length;i++){if(all[i].textContent===x.ans)all[i].className="opt ok"}
 if(good){S.ok++;S.st++;S.xp+=10+Math.min(S.st-1,5)*2}else{bt.className="opt bad";S.st=0}
