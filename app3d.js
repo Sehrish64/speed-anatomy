@@ -494,6 +494,10 @@ window.addEventListener('sa:demo', function (e) {
     arm: { base: 0x8f2f27, rough: 0.62, map: {
       'humerus': 0xf6f0e0, 'biceps-brachii': 0x9a362c,
       'brachialis': 0x7e2a22 } },
+    // elbow: teeno haddiyan ivory, anconeus gehra laal (apne *3d.js
+    // PART_COLORS se).
+    elbow: { base: 0x8f2f27, rough: 0.62, map: {
+      'humerus': 0xf6f0e0, 'radius': 0xf6f0e0, 'ulna': 0xf6f0e0 } },
     // nerves ka __ctx = brainstem + cerebellum — dimagh ke neeche wale
     // rang (gulaabi-bhoora); peele markers is par baithte hain.
     nerves: { base: 0xcf9a80, rough: 0.6, map: {} }

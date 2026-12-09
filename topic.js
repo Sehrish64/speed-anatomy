@@ -118,9 +118,19 @@
         'At the elbow there are two bumps — the epicondyles — where the forearm muscles start.'
       ],
       urdu: 'Baazu kandhay se kohni tak ka hissa hai.'
+    },
+    elbow: {
+      title: 'Elbow',
+      lines: [
+        'The elbow is a hinge joint — it bends like a door.',
+        'Three bones meet here: the humerus from above, and the radius and ulna from the forearm.',
+        'The ulna grips the spool (trochlea) of the humerus — that grip makes the hinge.',
+        'It has 3 bones, 1 small muscle and 7 landmarks — 11 structures in all.'
+      ],
+      urdu: 'Kohni ek kabza (hinge) joint hai — darwaze ki tarah khulti band hoti hai.'
     }
   };
-  var PART_ORDER = ['skull', 'hand', 'cage', 'heart', 'brain', 'nerves', 'muscles', 'arteries', 'shoulder', 'arm'];
+  var PART_ORDER = ['skull', 'hand', 'cage', 'heart', 'brain', 'nerves', 'muscles', 'arteries', 'shoulder', 'arm', 'elbow'];
 
   // ---------- STRUCTURE explanations (beginner, 1–2 chhoti lines) ----------
   // key = part + ':' + structure id (SA_PART_INFO wala id)
@@ -254,7 +264,19 @@
     'arm:coracobrachialis': ['This is a small muscle from the coracoid point of the scapula to the arm bone.', 'It helps lift the arm forward.'],
     'arm:anconeus': ['This is the small muscle at the back of the elbow.', 'It helps the triceps straighten the elbow.'],
     'arm:medial-epicondyle': ['This is the bump on the inner side of the elbow.', 'The muscles that bend your fingers start from here. It is a part of the humerus — the yellow pin shows its place.'],
-    'arm:lateral-epicondyle': ['This is the bump on the outer side of the elbow.', 'The muscles that lift your wrist start from here. It is a part of the humerus — the yellow pin shows its place.']
+    'arm:lateral-epicondyle': ['This is the bump on the outer side of the elbow.', 'The muscles that lift your wrist start from here. It is a part of the humerus — the yellow pin shows its place.'],
+    // ---- elbow ----
+    'elbow:humerus': ['This is the upper-arm bone.', 'Its lower end makes the top half of the elbow joint.'],
+    'elbow:radius': ['This is the forearm bone on the thumb side.', 'Its round head spins at the elbow when you turn your hand.'],
+    'elbow:ulna': ['This is the forearm bone on the little-finger side.', 'Its top end makes the point of your elbow.'],
+    'elbow:anconeus': ['This is a very small muscle at the back of the elbow.', 'It helps the triceps straighten the elbow.'],
+    'elbow:olecranon': ['This is the point of your elbow — the tip you lean on.', 'It is a part of the ulna, not a separate bone — the yellow pin shows its place.'],
+    'elbow:coronoid-process': ['This is the front lip of the ulna, at its top end.', 'It grips the spool of the humerus from the front. It is a part of the ulna — the yellow pin shows its place.'],
+    'elbow:radial-head': ['This is the round top of the radius bone.', 'It sits under the capitulum and spins when you turn your hand. It is a part of the radius.'],
+    'elbow:trochlea': ['This is the spool-shaped part at the end of the arm bone.', 'The ulna grips it tightly, so the elbow bends like a door hinge. It is a part of the humerus.'],
+    'elbow:capitulum': ['This is the round knob at the end of the arm bone, on the outer side.', 'The head of the radius sits under it. It is a part of the humerus.'],
+    'elbow:medial-epicondyle': ['This is the bump on the inner side of the elbow.', 'The funny-bone nerve (ulnar nerve) passes behind it. It is a part of the humerus — the yellow pin shows its place.'],
+    'elbow:lateral-epicondyle': ['This is the bump on the outer side of the elbow.', 'The muscles that lift your wrist start here — pain here is called tennis elbow. It is a part of the humerus.']
   };
 
   // Pattern wale structures (phalanges, ribs, thoracic) — har ek ke liye
@@ -329,7 +351,8 @@
     muscles: ['muscles', 'muscle', 'head muscles', 'neck muscles', 'pathay', 'patthay'],
     arteries: ['arteries', 'artery', 'sharyan', 'sharyanein', 'blood vessels'],
     shoulder: ['shoulder', 'kandha', 'kandhay', 'kandhe', 'shoulder joint'],
-    arm: ['arm', 'baazu', 'bazu', 'upper arm', 'baazoo']
+    arm: ['arm', 'baazu', 'bazu', 'upper arm', 'baazoo'],
+    elbow: ['elbow', 'kohni', 'elbow joint', 'kohni ka jor']
   };
   // kuch khaas structures ke aam naam
   var STRUCT_ALIASES = [
@@ -350,7 +373,9 @@
     ['hansli', 'shoulder', 'clavicle'], ['collarbone', 'shoulder', 'clavicle'],
     ['kandhay ki haddi', 'shoulder', 'scapula'], ['shoulder blade', 'shoulder', 'scapula'],
     ['biceps', 'arm', 'biceps-brachii'], ['triceps', 'arm', 'triceps-brachii'],
-    ['kohni', 'arm', 'medial-epicondyle'], ['elbow', 'arm', 'medial-epicondyle']
+    ['kohni', 'elbow', 'olecranon'], ['elbow', 'elbow', 'olecranon'],
+    ['funny bone', 'elbow', 'medial-epicondyle'], ['tennis elbow', 'elbow', 'lateral-epicondyle'],
+    ['elbow point', 'elbow', 'olecranon']
   ];
 
   // ---------- label data (app3d.js se; na mile to data.js fallback) ----------
