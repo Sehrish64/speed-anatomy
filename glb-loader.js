@@ -20,7 +20,8 @@ export const DIR_GLB = {
   'models-arteries': 'models-glb/arteries.glb',
   'models-cage': 'models-glb/cage.glb',
   'models-shoulder': 'models-glb/shoulder.glb',
-  'models-arm': 'models-glb/arm.glb'
+  'models-arm': 'models-glb/arm.glb',
+  'models-elbow': 'models-glb/elbow.glb'
 };
 
 const gltfLoader = new GLTFLoader();
