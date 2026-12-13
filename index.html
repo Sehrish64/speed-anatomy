@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Speed Anatomy — Skull (Khopri)</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ff3b30'/%3E%3Cpath d='M36 12 L20 36 h9 L26 52 L44 27 h-10 z' fill='%23171310'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="prefetch" href="vendor/three.module.js">
 <link rel="prefetch" href="hand.html">
 <link rel="prefetch" href="cage.html">
@@ -96,6 +98,7 @@
         <span class="topic-part" id="tpPart"></span>
       </div>
       <div class="topic-lines" id="tpLines"></div>
+      <p class="topic-clinical" id="tpClinical" hidden></p>
       <div class="topic-voice" role="group" aria-label="Awaz ke controls">
         <button type="button" id="tpListen" class="tp-btn tp-listen">▶ Suno</button>
         <button type="button" id="tpPause" class="tp-btn" disabled>⏸ Pause</button>
@@ -167,6 +170,41 @@
         <span class="idx-name">Meri Ghaltiyan</span>
         <span class="idx-status">Galat sawalon ka notebook · weak topic quiz</span>
         <span class="idx-badge live">Live</span>
+      </a>
+    </div>
+  </section>
+
+
+  <!-- ================= EXAM PRACTICE (13 Dec 2026 preview) =================
+       Quiz Time se ALAG section — Quiz Time mein sirf do cards
+       (foramina + vertebrae) hi rahenge (Sehrish ki law). -->
+  <section class="topic" id="examSection" aria-label="Exam practice — spotter, daily challenge, vertebral column aur progress">
+    <p class="strip-eyebrow">Exam practice · OSPE tayyari</p>
+    <h2 class="strip-title">Spotter, Daily Challenge <em>aur Progress</em></h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px">
+      <a class="idx-card" href="spotter.html" aria-label="Spotter OSPE practice kholo">
+        <span class="idx-thumb"><svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true"><g fill="none" stroke="#ff3b30" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="26" r="15"/><path d="M24 18v8l6 4M19 5h10M24 5v6"/></g></svg></span>
+        <span class="idx-name">Spotter / OSPE</span>
+        <span class="idx-status">10 stations · 60 second har station · 159 structures</span>
+        <span class="idx-badge live">Naya</span>
+      </a>
+      <a class="idx-card" href="daily-challenge.html" aria-label="Daily Challenge kholo">
+        <span class="idx-thumb"><svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true"><g fill="none" stroke="#ff3b30" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="10" width="34" height="32" rx="4"/><path d="M7 19h34M15 5v8M33 5v8M26 24 19 34h5l-2 6 8-11h-5z"/></g></svg></span>
+        <span class="idx-name">Daily Challenge</span>
+        <span class="idx-status">Roz ke 5 sawal · streak · WhatsApp score share</span>
+        <span class="idx-badge live">Naya</span>
+      </a>
+      <a class="idx-card" href="spine.html" aria-label="Vertebral Column seekho">
+        <span class="idx-thumb"><svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true"><g fill="none" stroke="#ff3b30" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="23" y="4.5" width="11.5" height="4.8" rx="2.4"/><path d="M23.6 8.3 16.8 11"/><rect x="22" y="11" width="12" height="5" rx="2.5"/><path d="M22.6 15.1 15.8 17.8"/><rect x="21.5" y="17.7" width="12.5" height="5.2" rx="2.6"/><path d="M22.1 21.9 15.3 24.6"/><rect x="21.5" y="24.6" width="12.5" height="5.2" rx="2.6"/><path d="M22.1 28.9 15.3 31.6"/><rect x="22" y="31.5" width="12" height="5" rx="2.5"/><path d="M22.6 35.6 16 38.2"/><path d="M23.5 38.8h10l-5 6.2Z"/></g></svg></span>
+        <span class="idx-name">Vertebral Column</span>
+        <span class="idx-status">Reerh ki haddi · 33 vertebrae · landmarks + test</span>
+        <span class="idx-badge live">Naya</span>
+      </a>
+      <a class="idx-card" href="progress.html" aria-label="Meri Progress aur Save Code kholo">
+        <span class="idx-thumb"><svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true"><g fill="none" stroke="#ff3b30" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h22l6 6v30H10z"/><path d="M16 6v12h16V6M16 42V28h16v14"/></g></svg></span>
+        <span class="idx-name">Meri Progress</span>
+        <span class="idx-status">Save Code — progress naye phone par le jao</span>
+        <span class="idx-badge live">Naya</span>
       </a>
     </div>
   </section>
@@ -753,6 +791,7 @@
 <script src="data.js"></script>
 <script src="app.js"></script>
 <script src="quiz.js"></script>
+<script src="clinical-tips.js"></script>
 <script src="topic.js"></script>
 <script>
   // 2D / 3D mode toggle — quiz, progress (Leitner) aur XP dono modes mein shared hain.
@@ -883,5 +922,6 @@
 </script>
 <script type="module" src="app3d.js"></script>
 <script type="module" src="preview3d.js"></script>
+<script src="pwa.js"></script>
 </body>
 </html>

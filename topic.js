@@ -493,6 +493,13 @@
       if (window.SA_HERO_PART) window.SA_HERO_PART(pk);
       speak.unshift(pt.title + '.');
     }
+    // Clinical tip (13 Dec 2026): har structure ka exam pearl, panel mein alag box.
+    var clinEl = $('tpClinical');
+    if (clinEl) {
+      var tip = (m.id && window.SA_CLINICAL_TIP_FOR) ? window.SA_CLINICAL_TIP_FOR(pk, m.id) : null;
+      if (tip) { clinEl.textContent = tip; clinEl.hidden = false; }
+      else { clinEl.textContent = ''; clinEl.hidden = true; }
+    }
     current.speakText = speak.join(' ');
     linesEl.innerHTML = '';
     lines.forEach(function (l) {
