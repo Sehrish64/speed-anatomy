@@ -498,6 +498,15 @@ window.addEventListener('sa:demo', function (e) {
     // PART_COLORS se).
     elbow: { base: 0x8f2f27, rough: 0.62, map: {
       'humerus': 0xf6f0e0, 'radius': 0xf6f0e0, 'ulna': 0xf6f0e0 } },
+    // forearm: haddiyan ivory, membrane halki tan, muscles gehre laal,
+    // radial artery roshan laal (apne forearm3d.js PART_COLORS se).
+    forearm: { base: 0x8f2f27, rough: 0.62, map: {
+      'radius': 0xf6f0e0, 'ulna': 0xf6f0e0, 'interosseous-membrane': 0xd6c2a0,
+      'pronator-teres': 0x9a362c, 'flexor-digitorum-superficialis': 0xa83a30,
+      'flexor-pollicis-longus': 0x7e2a22, 'brachioradialis': 0x9a362c,
+      'radial-artery': 0xc23a2e } },
+    // wrist: saari carpals + radius/ulna ivory.
+    wrist: { base: 0xf6f0e0, rough: 0.62, map: {} },
     // nerves ka __ctx = brainstem + cerebellum — dimagh ke neeche wale
     // rang (gulaabi-bhoora); peele markers is par baithte hain.
     nerves: { base: 0xcf9a80, rough: 0.6, map: {} }
@@ -856,7 +865,7 @@ window.addEventListener('sa:demo', function (e) {
       requestAnimationFrame(heroLoop);
       // baqi parts panel order mein peeche se tayyar rakho — pehla click
       // foran swap kare, aur pehla paint in ki wajah se slow na ho.
-      const order = ['hand', 'cage', 'heart', 'brain', 'nerves', 'muscles', 'arteries', 'shoulder', 'arm'];
+      const order = ['hand', 'cage', 'heart', 'brain', 'nerves', 'muscles', 'arteries', 'shoulder', 'arm', 'elbow', 'forearm', 'wrist'];
       order.forEach(function (k, i) {
         setTimeout(function () { preloadSection(HERO_PARTS[k].dir); }, 800 + i * 500);
         setTimeout(function () { loadPart(k); }, 2400 + i * 700);

@@ -128,9 +128,29 @@
         'It has 3 bones, 1 small muscle and 7 landmarks — 11 structures in all.'
       ],
       urdu: 'Kohni ek kabza (hinge) joint hai — darwaze ki tarah khulti band hoti hai.'
+    },
+    forearm: {
+      title: 'Forearm',
+      lines: [
+        'The forearm is the part from the elbow to the wrist.',
+        'It has two bones — the radius on the thumb side and the ulna on the little-finger side.',
+        'Its muscles turn the palm, bend the fingers and straighten them again.',
+        'It has 2 bones, 1 membrane, 6 muscles, 2 nerves and 1 artery — 12 structures in all. The two nerves are shown with yellow marker pins.'
+      ],
+      urdu: 'Forearm kohni se kalai tak ka hissa hai.'
+    },
+    wrist: {
+      title: 'Wrist',
+      lines: [
+        'The wrist joins the forearm to the hand.',
+        'It has 8 small carpal bones in two rows, from the scaphoid to the hamate.',
+        'Most of the load passes through the wide lower end of the radius.',
+        'It has 8 carpal bones and 4 landmarks — 12 structures in all. The landmarks are shown with yellow marker pins.'
+      ],
+      urdu: 'Kalai forearm ko haath se jodti hai, is mein 8 chhoti haddiyan hoti hain.'
     }
   };
-  var PART_ORDER = ['skull', 'hand', 'cage', 'heart', 'brain', 'nerves', 'muscles', 'arteries', 'shoulder', 'arm', 'elbow'];
+  var PART_ORDER = ['skull', 'hand', 'cage', 'heart', 'brain', 'nerves', 'muscles', 'arteries', 'shoulder', 'arm', 'elbow', 'forearm', 'wrist'];
 
   // ---------- STRUCTURE explanations (beginner, 1–2 chhoti lines) ----------
   // key = part + ':' + structure id (SA_PART_INFO wala id)
@@ -276,7 +296,33 @@
     'elbow:trochlea': ['This is the spool-shaped part at the end of the arm bone.', 'The ulna grips it tightly, so the elbow bends like a door hinge. It is a part of the humerus.'],
     'elbow:capitulum': ['This is the round knob at the end of the arm bone, on the outer side.', 'The head of the radius sits under it. It is a part of the humerus.'],
     'elbow:medial-epicondyle': ['This is the bump on the inner side of the elbow.', 'The funny-bone nerve (ulnar nerve) passes behind it. It is a part of the humerus — the yellow pin shows its place.'],
-    'elbow:lateral-epicondyle': ['This is the bump on the outer side of the elbow.', 'The muscles that lift your wrist start here — pain here is called tennis elbow. It is a part of the humerus.']
+    'elbow:lateral-epicondyle': ['This is the bump on the outer side of the elbow.', 'The muscles that lift your wrist start here — pain here is called tennis elbow. It is a part of the humerus.'],
+    // ---- forearm ----
+    'forearm:radius': ['The radius is the forearm bone on the thumb side.', 'It is thin at the elbow and wide at the wrist.'],
+    'forearm:ulna': ['The ulna is the forearm bone on the little-finger side.', 'Its top end makes the point of your elbow.'],
+    'forearm:interosseous-membrane': ['A strong sheet joins the radius and ulna.', 'It shares force between the two bones.'],
+    'forearm:pronator-teres': ['This muscle turns your palm downward.', 'The median nerve passes between its two heads.'],
+    'forearm:flexor-carpi-radialis': ['It bends the wrist toward the thumb side.', 'The radial pulse is felt just beside its tendon.'],
+    'forearm:flexor-digitorum-superficialis': ['It bends the middle joints of the fingers.', 'Its tendons split to let the deep flexor pass.'],
+    'forearm:flexor-pollicis-longus': ['It bends the tip joint of the thumb.', 'It is supplied by the anterior interosseous nerve.'],
+    'forearm:brachioradialis': ['It bends the elbow, best in mid-position.', 'It makes the outer bulk of the upper forearm.'],
+    'forearm:extensor-digitorum': ['It straightens the fingers.', 'Its tendons show on the back of the hand.'],
+    'forearm:median-nerve': ['It supplies most forearm flexor muscles.', 'It gives feeling to the thumb and first fingers.', 'There is no separate 3D model of this nerve here — the yellow pin only shows its path.'],
+    'forearm:ulnar-nerve': ['It passes behind the inner elbow.', 'It supplies most small muscles of the hand.', 'There is no separate 3D model of this nerve here — the yellow pin only shows its path.'],
+    'forearm:radial-artery': ['It runs down the thumb side of the forearm.', 'Its pulse is felt at the wrist.'],
+    // ---- wrist ----
+    'wrist:scaphoid': ['It is a small boat-shaped wrist bone.', 'It is the most commonly fractured carpal bone.'],
+    'wrist:lunate': ['It is a moon-shaped wrist bone.', 'It sits in the middle of the first row.'],
+    'wrist:triquetrum': ['It is a three-cornered wrist bone.', 'It lies on the little-finger side.'],
+    'wrist:pisiform': ['It is a pea-shaped bone in the wrist.', 'It works like a pulley for a wrist tendon.'],
+    'wrist:trapezium': ['It sits at the base of the thumb.', 'It makes the saddle joint of the thumb.'],
+    'wrist:trapezoid': ['It is a small wedge-shaped wrist bone.', 'It supports the index finger metacarpal.'],
+    'wrist:capitate': ['It is the largest wrist bone.', 'It sits in the centre of the wrist.'],
+    'wrist:hamate': ['It has a hook on its palm side.', 'It supports the ring and little fingers.'],
+    'wrist:distal-radius': ['It is the wide end of the radius at the wrist.', 'Most wrist load passes through it.', 'It is a part of the radius, not a separate bone — the yellow pin shows its place.'],
+    'wrist:tfcc': ['It is a cushion on the little-finger side.', 'It steadies the wrist when you turn the forearm.', 'There is no separate 3D model of this here — the yellow pin only shows its place.'],
+    'wrist:carpal-tunnel': ['It is a narrow tunnel in the wrist.', 'The median nerve passes through it.', 'There is no separate 3D model of this here — the yellow pin only shows its place.'],
+    'wrist:flexor-retinaculum': ['It is the strong roof of the carpal tunnel.', 'Cutting it frees the median nerve.', 'There is no separate 3D model of this here — the yellow pin only shows its place.']
   };
 
   // Pattern wale structures (phalanges, ribs, thoracic) — har ek ke liye
@@ -343,7 +389,7 @@
   // ---------- Roman Urdu / aam alfaaz ke synonyms ----------
   var PART_ALIASES = {
     skull: ['skull', 'khopri', 'khopri', 'cranium', 'head bones', 'sar ki haddiyan'],
-    hand: ['hand', 'haath', 'wrist', 'kalai', 'fingers', 'ungli', 'ungliyan'],
+    hand: ['hand', 'haath', 'fingers', 'ungli', 'ungliyan'],
     cage: ['rib cage', 'ribcage', 'ribs', 'rib', 'pasli', 'pasliyan', 'pasliyon', 'chest', 'seena', 'thoracic cage'],
     heart: ['heart', 'dil', 'cardiac'],
     brain: ['brain', 'dimagh', 'dimag', 'cerebrum'],
@@ -352,7 +398,9 @@
     arteries: ['arteries', 'artery', 'sharyan', 'sharyanein', 'blood vessels'],
     shoulder: ['shoulder', 'kandha', 'kandhay', 'kandhe', 'shoulder joint'],
     arm: ['arm', 'baazu', 'bazu', 'upper arm', 'baazoo'],
-    elbow: ['elbow', 'kohni', 'elbow joint', 'kohni ka jor']
+    elbow: ['elbow', 'kohni', 'elbow joint', 'kohni ka jor'],
+    forearm: ['forearm', 'kohni se kalai', 'kohni se kalai tak', 'bazoo ka neeche wala hissa', 'baazu ka neeche wala hissa', 'kalai se kohni wala hissa'],
+    wrist: ['wrist', 'kalai', 'kalai ka jor', 'wrist joint', 'kalai ki haddiyan']
   };
   // kuch khaas structures ke aam naam
   var STRUCT_ALIASES = [
@@ -375,7 +423,34 @@
     ['biceps', 'arm', 'biceps-brachii'], ['triceps', 'arm', 'triceps-brachii'],
     ['kohni', 'elbow', 'olecranon'], ['elbow', 'elbow', 'olecranon'],
     ['funny bone', 'elbow', 'medial-epicondyle'], ['tennis elbow', 'elbow', 'lateral-epicondyle'],
-    ['elbow point', 'elbow', 'olecranon']
+    ['elbow point', 'elbow', 'olecranon'],
+    ['radius', 'forearm', 'radius'],
+    ['ulna', 'forearm', 'ulna'],
+    ['angoothay wali haddi', 'forearm', 'radius'],
+    ['pronation', 'forearm', 'pronator-teres'],
+    ['hatheli neeche', 'forearm', 'pronator-teres'],
+    ['fds', 'forearm', 'flexor-digitorum-superficialis'],
+    ['fpl', 'forearm', 'flexor-pollicis-longus'],
+    ['ok sign', 'forearm', 'flexor-pollicis-longus'],
+    ['median nerve', 'forearm', 'median-nerve'],
+    ['ulnar nerve', 'forearm', 'ulnar-nerve'],
+    ['claw hand', 'forearm', 'ulnar-nerve'],
+    ['allen test', 'forearm', 'radial-artery'],
+    ['scaphoid', 'wrist', 'scaphoid'],
+    ['lunate', 'wrist', 'lunate'],
+    ['triquetrum', 'wrist', 'triquetrum'],
+    ['pisiform', 'wrist', 'pisiform'],
+    ['trapezium', 'wrist', 'trapezium'],
+    ['trapezoid', 'wrist', 'trapezoid'],
+    ['capitate', 'wrist', 'capitate'],
+    ['hamate', 'wrist', 'hamate'],
+    ['snuffbox', 'wrist', 'scaphoid'],
+    ['colles', 'wrist', 'distal-radius'],
+    ['distal radius', 'wrist', 'distal-radius'],
+    ['tfcc', 'wrist', 'tfcc'],
+    ['carpal tunnel', 'wrist', 'carpal-tunnel'],
+    ['hook of hamate', 'wrist', 'hamate'],
+    ['flexor retinaculum', 'wrist', 'flexor-retinaculum']
   ];
 
   // ---------- label data (app3d.js se; na mile to data.js fallback) ----------
@@ -420,7 +495,7 @@
     }
     // 1) khaas synonyms (sab se pakke)
     STRUCT_ALIASES.forEach(function (a) {
-      variants.forEach(function (v) { if (v === a[0]) consider(95, a[1], a[2]); });
+      variants.forEach(function (v) { if (v === a[0]) consider(105, a[1], a[2]); });
     });
     // 2) structures: naam / id / hint par match
     PART_ORDER.forEach(function (pk) {

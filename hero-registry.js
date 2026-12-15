@@ -3,7 +3,7 @@
 // arm.js, elbow.js + *3d.js file maps) se nikala gaya hai taake hero labels bilkul
 // apne game mein dikhata hai. Haath se edit na karo — generator dobara chalao.
 export const HERO_EXTRA = {
- "cage_order_note": "panel order: skull, hand, cage, heart, brain, nerves, muscles, arteries, shoulder, arm, elbow",
+ "cage_order_note": "panel order: skull, hand, cage, heart, brain, nerves, muscles, arteries, shoulder, arm, elbow, forearm, wrist",
  "heart": {
   "dir": "models-heart",
   "files": {
@@ -1078,6 +1078,262 @@ export const HERO_EXTRA = {
    "capitulum",
    "medial-epicondyle",
    "lateral-epicondyle"
+  ]
+ },
+ "forearm": {
+  "dir": "models-forearm",
+  "files": {
+   "radius": [
+    "radius.obj"
+   ],
+   "ulna": [
+    "ulna.obj"
+   ],
+   "interosseous-membrane": [
+    "interosseous-membrane.obj"
+   ],
+   "pronator-teres": [
+    "pronator-teres-1.obj",
+    "pronator-teres-2.obj"
+   ],
+   "flexor-carpi-radialis": [
+    "flexor-carpi-radialis.obj"
+   ],
+   "flexor-digitorum-superficialis": [
+    "flexor-digitorum-superficialis-1.obj",
+    "flexor-digitorum-superficialis-2.obj"
+   ],
+   "flexor-pollicis-longus": [
+    "flexor-pollicis-longus.obj"
+   ],
+   "brachioradialis": [
+    "brachioradialis.obj"
+   ],
+   "extensor-digitorum": [
+    "extensor-digitorum.obj"
+   ],
+   "radial-artery": [
+    "radial-artery.obj"
+   ]
+  },
+  "flip": false,
+  "explodeF": 0.07,
+  "markers": {
+   "pos": {
+    "median-nerve": [
+     -230.2,
+     -121,
+     883.6
+    ],
+    "ulnar-nerve": [
+     -209,
+     -103,
+     912
+    ]
+   },
+   "parent": {
+    "median-nerve": "flexor-digitorum-superficialis",
+    "ulnar-nerve": "ulna"
+   },
+   "radius": 7,
+   "baseColor": 9077106
+  },
+  "info": {
+   "radius": {
+    "name": "Radius",
+    "hint": "the thumb-side forearm bone · wide at the wrist"
+   },
+   "ulna": {
+    "name": "Ulna",
+    "hint": "the little-finger-side forearm bone · makes the elbow point"
+   },
+   "interosseous-membrane": {
+    "name": "Interosseous Membrane",
+    "hint": "the strong sheet joining radius and ulna"
+   },
+   "pronator-teres": {
+    "name": "Pronator Teres",
+    "hint": "turns the palm down · upper front forearm"
+   },
+   "flexor-carpi-radialis": {
+    "name": "Flexor Carpi Radialis",
+    "hint": "bends the wrist · radial pulse beside its tendon"
+   },
+   "flexor-digitorum-superficialis": {
+    "name": "Flexor Digitorum Superficialis",
+    "hint": "bends the middle joints of the fingers"
+   },
+   "flexor-pollicis-longus": {
+    "name": "Flexor Pollicis Longus",
+    "hint": "bends the tip joint of the thumb"
+   },
+   "brachioradialis": {
+    "name": "Brachioradialis",
+    "hint": "outer upper forearm · bends the elbow"
+   },
+   "extensor-digitorum": {
+    "name": "Extensor Digitorum",
+    "hint": "back of the forearm · straightens the fingers"
+   },
+   "median-nerve": {
+    "name": "Median Nerve",
+    "hint": "front forearm nerve · feeling in thumb and first fingers · MARKER pin"
+   },
+   "ulnar-nerve": {
+    "name": "Ulnar Nerve",
+    "hint": "inner elbow to little finger · small hand muscles · MARKER pin"
+   },
+   "radial-artery": {
+    "name": "Radial Artery",
+    "hint": "thumb-side artery · pulse at the wrist"
+   }
+  },
+  "tour": [
+   "radius",
+   "ulna",
+   "interosseous-membrane",
+   "pronator-teres",
+   "flexor-carpi-radialis",
+   "flexor-digitorum-superficialis",
+   "flexor-pollicis-longus",
+   "brachioradialis",
+   "extensor-digitorum",
+   "median-nerve",
+   "ulnar-nerve",
+   "radial-artery"
+  ]
+ },
+ "wrist": {
+  "dir": "models-wrist",
+  "files": {
+   "scaphoid": [
+    "scaphoid.obj"
+   ],
+   "lunate": [
+    "lunate.obj"
+   ],
+   "triquetrum": [
+    "triquetrum.obj"
+   ],
+   "pisiform": [
+    "pisiform.obj"
+   ],
+   "trapezium": [
+    "trapezium.obj"
+   ],
+   "trapezoid": [
+    "trapezoid.obj"
+   ],
+   "capitate": [
+    "capitate.obj"
+   ],
+   "hamate": [
+    "hamate.obj"
+   ],
+   "radius": [
+    "radius.obj"
+   ],
+   "ulna": [
+    "ulna.obj"
+   ]
+  },
+  "flip": false,
+  "explodeF": 0.07,
+  "markers": {
+   "pos": {
+    "distal-radius": [
+     -262,
+     -124,
+     812
+    ],
+    "tfcc": [
+     -238,
+     -116,
+     803
+    ],
+    "carpal-tunnel": [
+     -256,
+     -132,
+     793
+    ],
+    "flexor-retinaculum": [
+     -248,
+     -135,
+     802
+    ]
+   },
+   "parent": {
+    "distal-radius": "radius",
+    "tfcc": "ulna",
+    "carpal-tunnel": "capitate",
+    "flexor-retinaculum": "hamate"
+   },
+   "radius": 4.5,
+   "baseColor": 9077106
+  },
+  "info": {
+   "scaphoid": {
+    "name": "Scaphoid",
+    "hint": "boat-shaped carpal · most commonly fractured"
+   },
+   "lunate": {
+    "name": "Lunate",
+    "hint": "moon-shaped carpal · middle of the first row"
+   },
+   "triquetrum": {
+    "name": "Triquetrum",
+    "hint": "three-cornered carpal · little-finger side"
+   },
+   "pisiform": {
+    "name": "Pisiform",
+    "hint": "pea-shaped carpal · in front of triquetrum"
+   },
+   "trapezium": {
+    "name": "Trapezium",
+    "hint": "base of the thumb · saddle joint"
+   },
+   "trapezoid": {
+    "name": "Trapezoid",
+    "hint": "small wedge carpal · supports the index finger"
+   },
+   "capitate": {
+    "name": "Capitate",
+    "hint": "largest carpal · centre of the wrist"
+   },
+   "hamate": {
+    "name": "Hamate",
+    "hint": "carpal with a hook · ring and little finger side"
+   },
+   "distal-radius": {
+    "name": "Distal Radius",
+    "hint": "wide end of radius at the wrist · MARKER pin on radius"
+   },
+   "tfcc": {
+    "name": "TFCC",
+    "hint": "cushion on the little-finger side of the wrist · MARKER pin"
+   },
+   "carpal-tunnel": {
+    "name": "Carpal Tunnel",
+    "hint": "narrow tunnel in the wrist · median nerve passes here · MARKER pin"
+   },
+   "flexor-retinaculum": {
+    "name": "Flexor Retinaculum",
+    "hint": "strong roof of the carpal tunnel · MARKER pin"
+   }
+  },
+  "tour": [
+   "scaphoid",
+   "lunate",
+   "triquetrum",
+   "pisiform",
+   "trapezium",
+   "trapezoid",
+   "capitate",
+   "hamate",
+   "distal-radius",
+   "tfcc",
+   "carpal-tunnel",
+   "flexor-retinaculum"
   ]
  }
 };

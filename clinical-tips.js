@@ -5,9 +5,9 @@
 // Sirf seekhne ke liye hai: fracture, nerve injury, landmark aur
 // common exam trap. Ye diagnosis ya ilaaj ki salah NAHI hai.
 //
-// 130 explicit tips (topic.js ke EASY map wali keys) +
+// 154 explicit tips (topic.js ke EASY map wali keys) +
 // pattern-generated 29 tips (14 phalanges + 5 ribs + 10 thoracic)
-// = kul 159 topics cover.
+// = kul 183 topics cover.
 // =====================================================================
 (function () {
   'use strict';
@@ -165,7 +165,33 @@
     'elbow:trochlea': 'Clinical tip: spool jaisa hissa jisay ulna kas ke pakadta hai — yehi pakad kohni ko kabza (hinge) banati hai. Ye humerus ka hissa hai, alag haddi nahi.',
     'elbow:capitulum': 'Clinical tip: bahar wala gol knob jis ke neeche radial head baithta hai. Bachon aur naujawanon mein yahan ki haddi ka masla khaas tor par dekha jata hai.',
     'elbow:medial-epicondyle': 'Clinical tip: is ke peeche ulnar nerve guzarta hai — kohni takraye to chhoti ungli tak jhanjhanahat isiliye hoti hai, funny bone. Andar ke pathay yahin se shuru hote hain.',
-    'elbow:lateral-epicondyle': 'Clinical tip: bahar wale ubhar se kalai uthane wale pathay shuru hote hain; yahan ka dard tennis elbow hai. Ye humerus ka hissa hai, alag haddi nahi.'
+    'elbow:lateral-epicondyle': 'Clinical tip: bahar wale ubhar se kalai uthane wale pathay shuru hote hain; yahan ka dard tennis elbow hai. Ye humerus ka hissa hai, alag haddi nahi.',
+    // ---- forearm ----
+    'forearm:radius': 'Clinical tip: Distal radius fracture (Colles) girne par haath ke bal girne se hota hai — dinner-fork deformity mashhoor hai.',
+    'forearm:ulna': 'Clinical tip: Ulnar nerve kohni ke peeche medial epicondyle ke paas se guzarti hai — wahi \'funny bone\' wali jhanjhanahat.',
+    'forearm:interosseous-membrane': 'Clinical tip: Essex-Lopresti injury mein radial head fracture ke saath ye membrane phat sakti hai — wrist dard check karna lazmi hai.',
+    'forearm:pronator-teres': 'Clinical tip: Pronator syndrome mein median nerve yahan dab sakti hai — carpal tunnel se farq: hatheli ki hiss bhi mutasir hoti hai.',
+    'forearm:flexor-carpi-radialis': 'Clinical tip: Radial pulse FCR tendon ke lateral side par li jati hai — clinical exam ka roz ka point.',
+    'forearm:flexor-digitorum-superficialis': 'Clinical tip: FDS test: baqi ungliyan pakad kar ek ungli modna — PIP joint flexion FDS ko check karta hai.',
+    'forearm:flexor-pollicis-longus': 'Clinical tip: Anterior interosseous nerve palsy mein \'OK sign\' nahi banta — FPL aur FDP index kamzor ho jate hain.',
+    'forearm:brachioradialis': 'Clinical tip: Brachioradialis reflex C5-C6 check karta hai; radial nerve ki supply hai magar ye flexor hai — exam trap.',
+    'forearm:extensor-digitorum': 'Clinical tip: Posterior interosseous nerve palsy mein ungliyan seedhi nahi hotin magar kalai ka extension bacha rehta hai.',
+    'forearm:median-nerve': 'Clinical tip: Carpal tunnel syndrome isi nerve ke dabne se hota hai — raat ko haath sun hona classic hai.',
+    'forearm:ulnar-nerve': 'Clinical tip: Ulnar palsy mein claw hand aur Froment sign milta hai; chhoti ungli ki hiss jati hai.',
+    'forearm:radial-artery': 'Clinical tip: Allen test radial artery lene se pehle (graft/ABG) ulnar collateral flow check karta hai.',
+    // ---- wrist ----
+    'wrist:scaphoid': 'Clinical tip: Anatomical snuffbox mein dard = scaphoid fracture samjho jab tak sabit na ho; khoon ki supply ulta aati hai, avascular necrosis ka khatra.',
+    'wrist:lunate': 'Clinical tip: Lunate dislocation mein median nerve dab sakti hai; Kienböck disease mein is ki khoon supply band hoti hai.',
+    'wrist:triquetrum': 'Clinical tip: Triquetral chip fracture haath ke peeche ulnar side dard ki aam wajah hai.',
+    'wrist:pisiform': 'Clinical tip: Guyon\'s canal pisiform ke paas hai — yahan ulnar nerve dab sakti hai (cyclist palsy).',
+    'wrist:trapezium': 'Clinical tip: Thumb base (1st CMC) osteoarthritis auraton mein aam hai — jar kholne mein dard classic hai.',
+    'wrist:trapezoid': 'Clinical tip: Trapezoid fracture bohat kam hota hai kyun ke ye haddi achi tarah mehfooz hoti hai.',
+    'wrist:capitate': 'Clinical tip: Capitate ka sar lunate ke khadday mein baithta hai — perilunate dislocation mein ye rishta bigadta hai.',
+    'wrist:hamate': 'Clinical tip: Hook of hamate fracture golf/baseball bat pakadne walon mein hota hai, ulnar nerve paas se guzarti hai.',
+    'wrist:distal-radius': 'Clinical tip: Colles fracture yahin hota hai; Smith fracture is ka ulta (hatheli ki taraf displacement) hai.',
+    'wrist:tfcc': 'Clinical tip: TFCC tear mein ulnar side kalai dard aur darwaza ghumane par click/dard hota hai.',
+    'wrist:carpal-tunnel': 'Clinical tip: Carpal tunnel syndrome: raat ko pehli teen ungliyan sun, haath jhatakne se araam (flick sign).',
+    'wrist:flexor-retinaculum': 'Clinical tip: Carpal tunnel release mein transverse carpal ligament kata jata hai — median nerve ki recurrent branch bachana lazmi hai.'
   };
 
   // ---------- Pattern-generated tips (baqi 29 topics) ----------

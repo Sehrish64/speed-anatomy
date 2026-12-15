@@ -21,7 +21,9 @@ export const DIR_GLB = {
   'models-cage': 'models-glb/cage.glb',
   'models-shoulder': 'models-glb/shoulder.glb',
   'models-arm': 'models-glb/arm.glb',
-  'models-elbow': 'models-glb/elbow.glb'
+  'models-elbow': 'models-glb/elbow.glb',
+  'models-forearm': 'models-glb/forearm.glb',
+  'models-wrist': 'models-glb/wrist.glb'
 };
 
 const gltfLoader = new GLTFLoader();
