@@ -3,7 +3,7 @@
 // arm.js, elbow.js + *3d.js file maps) se nikala gaya hai taake hero labels bilkul
 // apne game mein dikhata hai. Haath se edit na karo — generator dobara chalao.
 export const HERO_EXTRA = {
- "cage_order_note": "panel order: skull, hand, cage, heart, brain, nerves, muscles, arteries, shoulder, arm, elbow, forearm, wrist",
+ "cage_order_note": "panel order: skull, hand, cage, heart, brain, nerves, muscles, arteries, shoulder, arm, elbow, forearm, wrist, hip, thigh",
  "heart": {
   "dir": "models-heart",
   "files": {
@@ -1334,6 +1334,291 @@ export const HERO_EXTRA = {
    "tfcc",
    "carpal-tunnel",
    "flexor-retinaculum"
+  ]
+ },
+ "hip": {
+  "dir": "models-hip",
+  "files": {
+   "hip-bone": [
+    "hip-bone.obj"
+   ],
+   "femur": [
+    "femur.obj"
+   ],
+   "sacrum": [
+    "sacrum.obj"
+   ]
+  },
+  "flip": false,
+  "explodeF": 0.07,
+  "markers": {
+   "pos": {
+    "ilium": [
+     -142,
+     -95,
+     905
+    ],
+    "ischium": [
+     -58,
+     -38,
+     768
+    ],
+    "pubis": [
+     -18,
+     -132,
+     800
+    ],
+    "acetabulum": [
+     -110,
+     -82,
+     812
+    ],
+    "femoral-head": [
+     -76,
+     -80,
+     820
+    ],
+    "femoral-neck": [
+     -102,
+     -96,
+     796
+    ],
+    "greater-trochanter": [
+     -148,
+     -76,
+     784
+    ],
+    "lesser-trochanter": [
+     -98,
+     -58,
+     740
+    ],
+    "iliac-crest": [
+     -105,
+     -61,
+     955
+    ],
+    "asis": [
+     -129,
+     -137,
+     896
+    ],
+    "sacroiliac-joint": [
+     -52,
+     -45,
+     885
+    ],
+    "sciatic-nerve": [
+     -85,
+     -26,
+     790
+    ]
+   },
+   "parent": {
+    "ilium": "hip-bone",
+    "ischium": "hip-bone",
+    "pubis": "hip-bone",
+    "acetabulum": "hip-bone",
+    "femoral-head": "femur",
+    "femoral-neck": "femur",
+    "greater-trochanter": "femur",
+    "lesser-trochanter": "femur",
+    "iliac-crest": "hip-bone",
+    "asis": "hip-bone",
+    "sacroiliac-joint": "sacrum",
+    "sciatic-nerve": "hip-bone"
+   },
+   "radius": 9,
+   "baseColor": 9077106
+  },
+  "info": {
+   "ilium": {
+    "name": "Ilium",
+    "hint": "kulhe ki upar wali chauri haddi · kamar par haath rakhne par yehi mehsoos hoti hai · MARKER pin"
+   },
+   "ischium": {
+    "name": "Ischium",
+    "hint": "kulhe ke neeche peeche wali haddi · baithne par wazan isi par padta hai · MARKER pin"
+   },
+   "pubis": {
+    "name": "Pubis",
+    "hint": "kulhe ke samne wali haddi · dono taraf samne judti hai (pubic symphysis) · MARKER pin"
+   },
+   "acetabulum": {
+    "name": "Acetabulum",
+    "hint": "kulhe ka gehra khadda · femur ka sar is mein baithta hai · MARKER pin"
+   },
+   "femoral-head": {
+    "name": "Femoral Head",
+    "hint": "ran ki haddi ka gol sar · kulhe ke khadday mein ghumta hai · MARKER pin"
+   },
+   "femoral-neck": {
+    "name": "Femoral Neck",
+    "hint": "femur ke sar aur shaft ke darmiyan ki gardan · buzurgon mein yahin fracture hota hai · MARKER pin"
+   },
+   "greater-trochanter": {
+    "name": "Greater Trochanter",
+    "hint": "femur ke upar bahar ka bara ubhaar · kulhe ki muscles yahan lagti hain · MARKER pin"
+   },
+   "lesser-trochanter": {
+    "name": "Lesser Trochanter",
+    "hint": "femur ke andar neeche chhota ubhaar · iliopsoas muscle yahan lagti hai · MARKER pin"
+   },
+   "iliac-crest": {
+    "name": "Iliac Crest",
+    "hint": "ilium ka upar wala kinara · kamar ki belt wali line · MARKER pin"
+   },
+   "asis": {
+    "name": "ASIS",
+    "hint": "kulhe ke samne ka nokdaar ubhaar · naap tol ka mashhoor nishan · MARKER pin"
+   },
+   "sacroiliac-joint": {
+    "name": "Sacroiliac Joint",
+    "hint": "reedh ki haddi aur kulhe ka jod · wazan taangon mein bantta hai · MARKER pin"
+   },
+   "sciatic-nerve": {
+    "name": "Sciatic Nerve",
+    "hint": "kulhe ke peeche se taang mein jane wali nerve · jism ki sab se moti nerve · MARKER pin"
+   }
+  },
+  "tour": [
+   "ilium",
+   "ischium",
+   "pubis",
+   "acetabulum",
+   "femoral-head",
+   "femoral-neck",
+   "greater-trochanter",
+   "lesser-trochanter",
+   "iliac-crest",
+   "asis",
+   "sacroiliac-joint",
+   "sciatic-nerve"
+  ]
+ },
+ "thigh": {
+  "dir": "models-thigh",
+  "files": {
+   "femur-shaft": [
+    "femur.obj"
+   ],
+   "rectus-femoris": [
+    "rectus-femoris.obj"
+   ],
+   "vastus-lateralis": [
+    "vastus-lateralis.obj"
+   ],
+   "vastus-medialis": [
+    "vastus-medialis.obj"
+   ],
+   "biceps-femoris": [
+    "biceps-femoris-1.obj",
+    "biceps-femoris-2.obj"
+   ],
+   "semitendinosus": [
+    "semitendinosus.obj"
+   ],
+   "adductor-magnus": [
+    "adductor-magnus.obj"
+   ],
+   "sartorius": [
+    "sartorius.obj"
+   ],
+   "femoral-artery": [
+    "femoral-artery.obj"
+   ]
+  },
+  "flip": false,
+  "explodeF": 0.07,
+  "markers": {
+   "pos": {
+    "femoral-nerve": [
+     -62,
+     -128,
+     815
+    ],
+    "femoral-triangle": [
+     -72,
+     -134,
+     798
+    ],
+    "linea-aspera": [
+     -94,
+     -76,
+     546
+    ]
+   },
+   "parent": {
+    "femoral-nerve": "femoral-artery",
+    "femoral-triangle": "sartorius",
+    "linea-aspera": "femur-shaft"
+   },
+   "radius": 10,
+   "baseColor": 9077106
+  },
+  "info": {
+   "femur-shaft": {
+    "name": "Femur",
+    "hint": "jism ki sab se lambi aur mazboot haddi · raan ke darmiyan"
+   },
+   "rectus-femoris": {
+    "name": "Rectus Femoris",
+    "hint": "raan ke samne darmiyan · ghutna seedha aur kulha modta hai"
+   },
+   "vastus-lateralis": {
+    "name": "Vastus Lateralis",
+    "hint": "raan ke bahar ki bari muscle · bachon mein injection yahin lagta hai"
+   },
+   "vastus-medialis": {
+    "name": "Vastus Medialis",
+    "hint": "ghutne ke andar upar ki muscle · ghutne ki haddi ko jagah par rakhti hai"
+   },
+   "biceps-femoris": {
+    "name": "Biceps Femoris",
+    "hint": "raan ke peeche bahar wali hamstring · ghutna modti hai"
+   },
+   "semitendinosus": {
+    "name": "Semitendinosus",
+    "hint": "raan ke peeche andar wali hamstring · lambi dori jaisi tendon"
+   },
+   "adductor-magnus": {
+    "name": "Adductor Magnus",
+    "hint": "raan ke andar ki sab se bari muscle · taang ko darmiyan lati hai"
+   },
+   "sartorius": {
+    "name": "Sartorius",
+    "hint": "raan ke samne terhi lambi muscle · jism ki sab se lambi muscle"
+   },
+   "femoral-artery": {
+    "name": "Femoral Artery",
+    "hint": "raan ke upar samne · yahan nabz li jati hai aur catheter jata hai"
+   },
+   "femoral-nerve": {
+    "name": "Femoral Nerve",
+    "hint": "raan ke samne ki nerve · quadriceps chalati hai, ghutne ka reflex isi se · MARKER pin"
+   },
+   "femoral-triangle": {
+    "name": "Femoral Triangle",
+    "hint": "raan ke upar samne ki takoni jagah · nerve, artery, vein yahin hain · MARKER pin"
+   },
+   "linea-aspera": {
+    "name": "Linea Aspera",
+    "hint": "femur ke peeche ki khurdari line · raan ki muscles yahan judti hain · MARKER pin"
+   }
+  },
+  "tour": [
+   "femur-shaft",
+   "rectus-femoris",
+   "vastus-lateralis",
+   "vastus-medialis",
+   "biceps-femoris",
+   "semitendinosus",
+   "adductor-magnus",
+   "sartorius",
+   "femoral-artery",
+   "femoral-nerve",
+   "femoral-triangle",
+   "linea-aspera"
   ]
  }
 };

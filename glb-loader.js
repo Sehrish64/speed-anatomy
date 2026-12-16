@@ -23,7 +23,9 @@ export const DIR_GLB = {
   'models-arm': 'models-glb/arm.glb',
   'models-elbow': 'models-glb/elbow.glb',
   'models-forearm': 'models-glb/forearm.glb',
-  'models-wrist': 'models-glb/wrist.glb'
+  'models-wrist': 'models-glb/wrist.glb',
+  'models-hip': 'models-glb/hip.glb',
+  'models-thigh': 'models-glb/thigh.glb'
 };
 
 const gltfLoader = new GLTFLoader();

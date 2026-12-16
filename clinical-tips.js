@@ -191,7 +191,33 @@
     'wrist:distal-radius': 'Clinical tip: Colles fracture yahin hota hai; Smith fracture is ka ulta (hatheli ki taraf displacement) hai.',
     'wrist:tfcc': 'Clinical tip: TFCC tear mein ulnar side kalai dard aur darwaza ghumane par click/dard hota hai.',
     'wrist:carpal-tunnel': 'Clinical tip: Carpal tunnel syndrome: raat ko pehli teen ungliyan sun, haath jhatakne se araam (flick sign).',
-    'wrist:flexor-retinaculum': 'Clinical tip: Carpal tunnel release mein transverse carpal ligament kata jata hai — median nerve ki recurrent branch bachana lazmi hai.'
+    'wrist:flexor-retinaculum': 'Clinical tip: Carpal tunnel release mein transverse carpal ligament kata jata hai — median nerve ki recurrent branch bachana lazmi hai.',
+    // ---- hip ----
+    'hip:ilium': 'Clinical tip: Bone marrow biopsy aam tor par posterior iliac crest se li jati hai.',
+    'hip:ischium': 'Clinical tip: Ischial tuberosity hamstrings ki jar hai — \'hamstring origin\' dard yahin hota hai.',
+    'hip:pubis': 'Clinical tip: Pubic rami fracture buzurgon mein girne se aam hai; pelvic fracture mein bladder injury check karo.',
+    'hip:acetabulum': 'Clinical tip: Hip dislocation mein femur ka sar aksar peeche nikalta hai aur sciatic nerve ko khatra hota hai.',
+    'hip:femoral-head': 'Clinical tip: Femoral head ki khoon supply retinacular arteries se aati hai — neck fracture mein avascular necrosis ho sakta hai.',
+    'hip:femoral-neck': 'Clinical tip: Neck of femur fracture: taang chhoti aur bahar ki taraf ghumi hui — classic exam tasveer.',
+    'hip:greater-trochanter': 'Clinical tip: Greater trochanteric pain syndrome (bursitis) side par letne se dard karta hai.',
+    'hip:lesser-trochanter': 'Clinical tip: Bina chot ke lesser trochanter fracture buzurgon mein metastasis ki nishani ho sakta hai.',
+    'hip:iliac-crest': 'Clinical tip: Dono iliac crests ko jodne wali line L4 vertebra par hoti hai — lumbar puncture ka landmark.',
+    'hip:asis': 'Clinical tip: ASIS se medial malleolus tak asal taang ki lambai napi jati hai.',
+    'hip:sacroiliac-joint': 'Clinical tip: Ankylosing spondylitis mein sacroiliitis sab se pehle hota hai — subah kamar akarna classic hai.',
+    'hip:sciatic-nerve': 'Clinical tip: Sciatica mein dard kulhe se taang ke peeche paon tak jata hai; IM injection upper outer quadrant mein lagta hai taake ye bache.',
+    // ---- thigh ----
+    'thigh:femur-shaft': 'Clinical tip: Femoral shaft fracture mein 1-1.5 litre khoon raan mein jama ho sakta hai — shock ka khatra.',
+    'thigh:rectus-femoris': 'Clinical tip: Rectus femoris do jodon par kaam karta hai — kick marne mein strain aam hai.',
+    'thigh:vastus-lateralis': 'Clinical tip: Chhote bachon mein IM injection vastus lateralis mein lagta hai, gluteal mein nahi.',
+    'thigh:vastus-medialis': 'Clinical tip: VMO kamzor ho to patella bahar ki taraf khisakti hai — ghutne ke samne dard ki wajah.',
+    'thigh:biceps-femoris': 'Clinical tip: Hamstring strain sprinting mein aam hai; biceps femoris sab se zyada mutasir hoti hai.',
+    'thigh:semitendinosus': 'Clinical tip: ACL reconstruction mein aksar semitendinosus-gracilis graft liya jata hai.',
+    'thigh:adductor-magnus': 'Clinical tip: Adductor canal se femoral artery guzarti hai — yahan block bhi diya jata hai.',
+    'thigh:sartorius': 'Clinical tip: Sartorius \'tailor muscle\' hai — chaukri mar kar baithne wali harkat karti hai.',
+    'thigh:femoral-artery': 'Clinical tip: Angiography ke liye femoral artery aam rasta hai; NAVY yaad rakho — nerve, artery, vein bahar se andar.',
+    'thigh:femoral-nerve': 'Clinical tip: Femoral nerve palsy mein ghutna seedha nahi hota aur seedhi chadhna mushkil ho jata hai.',
+    'thigh:femoral-triangle': 'Clinical tip: Femoral hernia isi ilaqe mein nikalta hai aur phasne (strangulation) ka khatra zyada hota hai.',
+    'thigh:linea-aspera': 'Clinical tip: Linea aspera muscles ke khichao se femur fracture ke tukde apni jagah se hat sakte hain.',
   };
 
   // ---------- Pattern-generated tips (baqi 29 topics) ----------

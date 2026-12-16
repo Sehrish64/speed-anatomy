@@ -148,9 +148,29 @@
         'It has 8 carpal bones and 4 landmarks — 12 structures in all. The landmarks are shown with yellow marker pins.'
       ],
       urdu: 'Kalai forearm ko haath se jodti hai, is mein 8 chhoti haddiyan hoti hain.'
+    },
+    hip: {
+      title: 'Hip',
+      lines: [
+        'The hip is where your leg joins your body.',
+        'The ball of the femur fits into a deep socket in the hip bone.',
+        'The hip bone has three parts — ilium, ischium and pubis.',
+        'It has 12 structures in all. Most are landmarks on the hip bone and femur, shown with yellow marker pins.'
+      ],
+      urdu: 'Kulha woh jor hai jahan taang jism se judti hai.'
+    },
+    thigh: {
+      title: 'Thigh',
+      lines: [
+        'The thigh is the part from the hip to the knee.',
+        'In the middle is the femur — the longest bone in your body.',
+        'Front muscles straighten the knee, back muscles bend it.',
+        'It has 1 bone, 7 muscles, 1 artery and 3 landmarks — 12 structures in all.'
+      ],
+      urdu: 'Raan kulhe se ghutne tak ka hissa hai, is mein sab se lambi haddi femur hai.'
     }
   };
-  var PART_ORDER = ['skull', 'hand', 'cage', 'heart', 'brain', 'nerves', 'muscles', 'arteries', 'shoulder', 'arm', 'elbow', 'forearm', 'wrist'];
+  var PART_ORDER = ['skull', 'hand', 'cage', 'heart', 'brain', 'nerves', 'muscles', 'arteries', 'shoulder', 'arm', 'elbow', 'forearm', 'wrist', 'hip', 'thigh'];
 
   // ---------- STRUCTURE explanations (beginner, 1–2 chhoti lines) ----------
   // key = part + ':' + structure id (SA_PART_INFO wala id)
@@ -322,7 +342,33 @@
     'wrist:distal-radius': ['It is the wide end of the radius at the wrist.', 'Most wrist load passes through it.', 'It is a part of the radius, not a separate bone — the yellow pin shows its place.'],
     'wrist:tfcc': ['It is a cushion on the little-finger side.', 'It steadies the wrist when you turn the forearm.', 'There is no separate 3D model of this here — the yellow pin only shows its place.'],
     'wrist:carpal-tunnel': ['It is a narrow tunnel in the wrist.', 'The median nerve passes through it.', 'There is no separate 3D model of this here — the yellow pin only shows its place.'],
-    'wrist:flexor-retinaculum': ['It is the strong roof of the carpal tunnel.', 'Cutting it frees the median nerve.', 'There is no separate 3D model of this here — the yellow pin only shows its place.']
+    'wrist:flexor-retinaculum': ['It is the strong roof of the carpal tunnel.', 'Cutting it frees the median nerve.', 'There is no separate 3D model of this here — the yellow pin only shows its place.'],
+    // ---- hip ----
+    'hip:ilium': ['It is the wide upper part of the hip bone.', 'You feel it when you put hands on your hips.'],
+    'hip:ischium': ['It is the lower back part of the hip bone.', 'You sit on its ischial tuberosity.'],
+    'hip:pubis': ['It is the front part of the hip bone.', 'The two sides meet in the middle.'],
+    'hip:acetabulum': ['It is the deep socket of the hip joint.', 'The ball of the femur fits inside it.'],
+    'hip:femoral-head': ['It is the round ball at the top of the femur.', 'It fits into the hip socket.'],
+    'hip:femoral-neck': ['It joins the femoral head to the shaft.', 'It is a common fracture site in old age.'],
+    'hip:greater-trochanter': ['It is the big bump on the outer upper femur.', 'Hip abductor muscles attach here.'],
+    'hip:lesser-trochanter': ['It is a small bump on the inner femur.', 'The iliopsoas muscle attaches here.'],
+    'hip:iliac-crest': ['It is the top rim of the hip bone.', 'It is easy to feel under the skin.'],
+    'hip:asis': ['It is the bony point at the front of the hip.', 'Doctors use it to measure leg length.'],
+    'hip:sacroiliac-joint': ['It joins the spine to the hip bone.', 'It passes body weight to the legs.'],
+    'hip:sciatic-nerve': ['It is the thickest nerve in the body.', 'It runs behind the hip into the leg.'],
+    // ---- thigh ----
+    'thigh:femur-shaft': ['The femur is the longest bone in the body.', 'It carries your weight when you stand.'],
+    'thigh:rectus-femoris': ['It runs down the front of the thigh.', 'It straightens the knee and bends the hip.'],
+    'thigh:vastus-lateralis': ['It is the big muscle on the outer thigh.', 'It helps straighten the knee.'],
+    'thigh:vastus-medialis': ['It sits above the inner side of the knee.', 'It keeps the kneecap tracking straight.'],
+    'thigh:biceps-femoris': ['It is the outer hamstring muscle.', 'It bends the knee and extends the hip.'],
+    'thigh:semitendinosus': ['It is an inner hamstring muscle.', 'Its long tendon is easy to feel behind the knee.'],
+    'thigh:adductor-magnus': ['It is the biggest muscle of the inner thigh.', 'It pulls the leg toward the midline.'],
+    'thigh:sartorius': ['It crosses the thigh diagonally.', 'It is the longest muscle in the body.'],
+    'thigh:femoral-artery': ['It is the main artery of the leg.', 'Its pulse is felt in the groin.'],
+    'thigh:femoral-nerve': ['It supplies the front thigh muscles.', 'It carries the knee-jerk reflex.'],
+    'thigh:femoral-triangle': ['It is a triangular area in the upper thigh.', 'The main nerve, artery and vein lie here.'],
+    'thigh:linea-aspera': ['It is a rough ridge behind the femur.', 'Many thigh muscles attach to it.']
   };
 
   // Pattern wale structures (phalanges, ribs, thoracic) — har ek ke liye
@@ -400,7 +446,9 @@
     arm: ['arm', 'baazu', 'bazu', 'upper arm', 'baazoo'],
     elbow: ['elbow', 'kohni', 'elbow joint', 'kohni ka jor'],
     forearm: ['forearm', 'kohni se kalai', 'kohni se kalai tak', 'bazoo ka neeche wala hissa', 'baazu ka neeche wala hissa', 'kalai se kohni wala hissa'],
-    wrist: ['wrist', 'kalai', 'kalai ka jor', 'wrist joint', 'kalai ki haddiyan']
+    wrist: ['wrist', 'kalai', 'kalai ka jor', 'wrist joint', 'kalai ki haddiyan'],
+    hip: ['hip', 'kulha', 'kulhay', 'kulhe', 'hip joint', 'kulhe ka jor', 'pelvis'],
+    thigh: ['thigh', 'raan', 'ran', 'raan ki haddi', 'femur wali jagah']
   };
   // kuch khaas structures ke aam naam
   var STRUCT_ALIASES = [
@@ -450,7 +498,26 @@
     ['tfcc', 'wrist', 'tfcc'],
     ['carpal tunnel', 'wrist', 'carpal-tunnel'],
     ['hook of hamate', 'wrist', 'hamate'],
-    ['flexor retinaculum', 'wrist', 'flexor-retinaculum']
+    ['flexor retinaculum', 'wrist', 'flexor-retinaculum'],
+    ['hip fracture', 'hip', 'femoral-neck'],
+    ['neck of femur', 'hip', 'femoral-neck'],
+    ['asis', 'hip', 'asis'],
+    ['iliac crest', 'hip', 'iliac-crest'],
+    ['acetabulum', 'hip', 'acetabulum'],
+    ['sciatic nerve', 'hip', 'sciatic-nerve'],
+    ['sciatica', 'hip', 'sciatic-nerve'],
+    ['greater trochanter', 'hip', 'greater-trochanter'],
+    ['sacroiliac', 'hip', 'sacroiliac-joint'],
+    ['femur', 'thigh', 'femur-shaft'],
+    ['sab se lambi haddi', 'thigh', 'femur-shaft'],
+    ['quadriceps', 'thigh', 'rectus-femoris'],
+    ['hamstring', 'thigh', 'biceps-femoris'],
+    ['sartorius', 'thigh', 'sartorius'],
+    ['femoral artery', 'thigh', 'femoral-artery'],
+    ['femoral nerve', 'thigh', 'femoral-nerve'],
+    ['femoral triangle', 'thigh', 'femoral-triangle'],
+    ['navy', 'thigh', 'femoral-triangle'],
+    ['vastus lateralis', 'thigh', 'vastus-lateralis']
   ];
 
   // ---------- label data (app3d.js se; na mile to data.js fallback) ----------
