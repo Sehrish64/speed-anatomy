@@ -3,7 +3,7 @@
 // arm.js, elbow.js + *3d.js file maps) se nikala gaya hai taake hero labels bilkul
 // apne game mein dikhata hai. Haath se edit na karo — generator dobara chalao.
 export const HERO_EXTRA = {
- "cage_order_note": "panel order: skull, hand, cage, heart, brain, nerves, muscles, arteries, shoulder, arm, elbow, forearm, wrist, hip, thigh",
+ "cage_order_note": "panel order: skull, hand, cage, heart, brain, nerves, muscles, arteries, shoulder, arm, elbow, forearm, wrist, hip, thigh, knee, leg, ankle, foot",
  "heart": {
   "dir": "models-heart",
   "files": {
@@ -1619,6 +1619,576 @@ export const HERO_EXTRA = {
    "femoral-nerve",
    "femoral-triangle",
    "linea-aspera"
+  ]
+ },
+ "knee": {
+  "dir": "models-knee",
+  "files": {
+   "femur-distal": [
+    "femur-distal.obj"
+   ],
+   "tibia-proximal": [
+    "tibia-proximal.obj"
+   ],
+   "fibula-proximal": [
+    "fibula-proximal.obj"
+   ],
+   "quadriceps": [
+    "quadriceps.obj"
+   ],
+   "patella": [
+    "patella.obj"
+   ],
+   "popliteal-artery": [
+    "popliteal-artery.obj"
+   ]
+  },
+  "flip": false,
+  "explodeF": 0.07,
+  "markers": {
+   "pos": {
+    "femoral-condyles": [
+     -74,
+     -104,
+     388
+    ],
+    "tibial-plateau": [
+     -70,
+     -108,
+     362
+    ],
+    "acl": [
+     -70,
+     -92,
+     368
+    ],
+    "pcl": [
+     -76,
+     -72,
+     370
+    ],
+    "medial-meniscus": [
+     -44,
+     -84,
+     366
+    ],
+    "lateral-meniscus": [
+     -102,
+     -84,
+     366
+    ],
+    "mcl": [
+     -36,
+     -80,
+     372
+    ],
+    "lcl": [
+     -112,
+     -70,
+     368
+    ],
+    "quadriceps-tendon": [
+     -83,
+     -122,
+     415
+    ],
+    "patellar-ligament": [
+     -79,
+     -116,
+     348
+    ]
+   },
+   "parent": {
+    "femoral-condyles": "femur-distal",
+    "tibial-plateau": "tibia-proximal",
+    "acl": "tibia-proximal",
+    "pcl": "femur-distal",
+    "medial-meniscus": "tibia-proximal",
+    "lateral-meniscus": "tibia-proximal",
+    "mcl": "femur-distal",
+    "lcl": "fibula-proximal",
+    "quadriceps-tendon": "quadriceps",
+    "patellar-ligament": "patella"
+   },
+   "radius": 7,
+   "baseColor": 9077106
+  },
+  "info": {
+   "femoral-condyles": {
+    "name": "Femoral Condyles",
+    "hint": "femur ke neeche ke do gol hisse · ghutne ka upar wala hissa · MARKER pin"
+   },
+   "tibial-plateau": {
+    "name": "Tibial Plateau",
+    "hint": "tibia ka upar wala chaura hissa · ghutne ka neeche wala hissa · MARKER pin"
+   },
+   "patella": {
+    "name": "Patella",
+    "hint": "ghutne ke samne ki chhoti haddi · jism ki sab se bari sesamoid haddi"
+   },
+   "acl": {
+    "name": "ACL",
+    "hint": "ghutne ke darmiyan ki patti · tibia ko aage khisakne se rokti hai · MARKER pin"
+   },
+   "pcl": {
+    "name": "PCL",
+    "hint": "ghutne ke darmiyan peeche wali mazboot patti · tibia ko peeche janay se rokti hai · MARKER pin"
+   },
+   "medial-meniscus": {
+    "name": "Medial Meniscus",
+    "hint": "ghutne ke andar C jaisi naram gaddi · wazan bantti hai · MARKER pin"
+   },
+   "lateral-meniscus": {
+    "name": "Lateral Meniscus",
+    "hint": "ghutne ke bahar gol gaddi · medial se zyada harkat karti hai · MARKER pin"
+   },
+   "mcl": {
+    "name": "MCL",
+    "hint": "ghutne ke andar wali chauri patti · ghutne ko andar dhansne se rokti hai · MARKER pin"
+   },
+   "lcl": {
+    "name": "LCL",
+    "hint": "ghutne ke bahar dori jaisi patti · fibula ke sar par lagti hai · MARKER pin"
+   },
+   "quadriceps-tendon": {
+    "name": "Quadriceps Tendon",
+    "hint": "patella ke upar ki moti tendon · raan ki muscle ko ghutne se jodti hai · MARKER pin"
+   },
+   "patellar-ligament": {
+    "name": "Patellar Ligament",
+    "hint": "patella se tibia tak ki patti · ghutne ka reflex yahin marte hain · MARKER pin"
+   },
+   "popliteal-artery": {
+    "name": "Popliteal Artery",
+    "hint": "ghutne ke peeche ki artery · nabz ghutna mod kar mehsoos hoti hai"
+   }
+  },
+  "tour": [
+   "femoral-condyles",
+   "tibial-plateau",
+   "patella",
+   "acl",
+   "pcl",
+   "medial-meniscus",
+   "lateral-meniscus",
+   "mcl",
+   "lcl",
+   "quadriceps-tendon",
+   "patellar-ligament",
+   "popliteal-artery"
+  ]
+ },
+ "leg": {
+  "dir": "models-leg",
+  "files": {
+   "tibia": [
+    "tibia.obj"
+   ],
+   "fibula": [
+    "fibula.obj"
+   ],
+   "gastrocnemius": [
+    "gastrocnemius-1.obj",
+    "gastrocnemius-2.obj"
+   ],
+   "soleus": [
+    "soleus.obj"
+   ],
+   "tibialis-anterior": [
+    "tibialis-anterior.obj"
+   ],
+   "tibialis-posterior": [
+    "tibialis-posterior.obj"
+   ],
+   "fibularis-longus": [
+    "fibularis-longus.obj"
+   ],
+   "anterior-tibial-artery": [
+    "anterior-tibial-artery.obj"
+   ]
+  },
+  "flip": false,
+  "explodeF": 0.07,
+  "markers": {
+   "pos": {
+    "fibular-head": [
+     -114,
+     -66,
+     348
+    ],
+    "common-peroneal-nerve": [
+     -116,
+     -58,
+     330
+    ],
+    "deep-peroneal-nerve": [
+     -98,
+     -96,
+     270
+    ],
+    "leg-compartments": [
+     -70,
+     -24,
+     235
+    ]
+   },
+   "parent": {
+    "fibular-head": "fibula",
+    "common-peroneal-nerve": "fibula",
+    "deep-peroneal-nerve": "tibialis-anterior",
+    "leg-compartments": "gastrocnemius"
+   },
+   "radius": 10,
+   "baseColor": 9077106
+  },
+  "info": {
+   "tibia": {
+    "name": "Tibia",
+    "hint": "pindli ki andar wali moti haddi · wazan yehi uthati hai"
+   },
+   "fibula": {
+    "name": "Fibula",
+    "hint": "pindli ki bahar wali patli haddi · wazan nahi uthati, muscles ko jagah deti hai"
+   },
+   "fibular-head": {
+    "name": "Head of Fibula",
+    "hint": "ghutne ke neeche bahar ka ubhaar · nerve is ke gird ghumti hai · MARKER pin"
+   },
+   "common-peroneal-nerve": {
+    "name": "Common Peroneal Nerve",
+    "hint": "fibula ki gardan ke gird ghumne wali nerve · paon uthane wali muscles chalati hai · MARKER pin"
+   },
+   "gastrocnemius": {
+    "name": "Gastrocnemius",
+    "hint": "pindli ki upar wali do hisso wali muscle · panjo par khada karti hai"
+   },
+   "soleus": {
+    "name": "Soleus",
+    "hint": "gastrocnemius ke neeche chauri muscle · khade rehne mein madad, khoon wapas dhakelti hai"
+   },
+   "tibialis-anterior": {
+    "name": "Tibialis Anterior",
+    "hint": "pindli ke samne bahar wali muscle · paon upar uthati hai (dorsiflexion)"
+   },
+   "tibialis-posterior": {
+    "name": "Tibialis Posterior",
+    "hint": "pindli ki gehrai mein · paon ke arch ko sahara deti hai"
+   },
+   "fibularis-longus": {
+    "name": "Fibularis (Peroneus) Longus",
+    "hint": "fibula ke bahar wali muscle · paon ko bahar ki taraf modti hai"
+   },
+   "anterior-tibial-artery": {
+    "name": "Anterior Tibial Artery",
+    "hint": "pindli ke samne gehrai mein · aage ja kar dorsalis pedis banti hai"
+   },
+   "deep-peroneal-nerve": {
+    "name": "Deep Peroneal Nerve",
+    "hint": "pindli ke samne ki nerve · paon uthana aur angoothay ke paas ki hiss · MARKER pin"
+   },
+   "leg-compartments": {
+    "name": "Leg Compartments",
+    "hint": "pindli ke chaar band hisse · soojan ho to dabao badh jata hai · MARKER pin"
+   }
+  },
+  "tour": [
+   "tibia",
+   "fibula",
+   "fibular-head",
+   "common-peroneal-nerve",
+   "gastrocnemius",
+   "soleus",
+   "tibialis-anterior",
+   "tibialis-posterior",
+   "fibularis-longus",
+   "anterior-tibial-artery",
+   "deep-peroneal-nerve",
+   "leg-compartments"
+  ]
+ },
+ "ankle": {
+  "dir": "models-ankle",
+  "files": {
+   "tibia-distal": [
+    "tibia-distal.obj"
+   ],
+   "fibula-distal": [
+    "fibula-distal.obj"
+   ],
+   "talus": [
+    "talus.obj"
+   ],
+   "calcaneus": [
+    "calcaneus.obj"
+   ],
+   "achilles-tendon": [
+    "achilles-tendon.obj"
+   ],
+   "tibialis-posterior-tendon": [
+    "tibialis-posterior.obj"
+   ],
+   "peroneal-tendons": [
+    "fibularis-longus.obj",
+    "fibularis-brevis.obj"
+   ],
+   "flexor-hallucis-longus": [
+    "flexor-hallucis-longus.obj"
+   ],
+   "dorsalis-pedis-artery": [
+    "dorsalis-pedis-artery.obj"
+   ]
+  },
+  "flip": false,
+  "explodeF": 0.07,
+  "markers": {
+   "pos": {
+    "medial-malleolus": [
+     -46,
+     -76,
+     18
+    ],
+    "lateral-malleolus": [
+     -102,
+     -62,
+     2
+    ],
+    "deltoid-ligament": [
+     -48,
+     -78,
+     -2
+    ],
+    "atfl": [
+     -100,
+     -82,
+     0
+    ],
+    "tarsal-tunnel": [
+     -50,
+     -60,
+     8
+    ]
+   },
+   "parent": {
+    "medial-malleolus": "tibia-distal",
+    "lateral-malleolus": "fibula-distal",
+    "deltoid-ligament": "tibia-distal",
+    "atfl": "fibula-distal",
+    "tarsal-tunnel": "tibia-distal"
+   },
+   "radius": 6,
+   "baseColor": 9077106
+  },
+  "info": {
+   "talus": {
+    "name": "Talus",
+    "hint": "takhne ke darmiyan ki haddi · koi muscle is par nahi lagti"
+   },
+   "calcaneus": {
+    "name": "Calcaneus",
+    "hint": "airhi ki sab se bari paon ki haddi · Achilles tendon yahin lagti hai"
+   },
+   "medial-malleolus": {
+    "name": "Medial Malleolus",
+    "hint": "takhne ke andar wala ubhaar · tibia ka neeche wala sira · MARKER pin"
+   },
+   "lateral-malleolus": {
+    "name": "Lateral Malleolus",
+    "hint": "takhne ke bahar wala ubhaar · fibula ka neeche wala sira, andar wale se neeche · MARKER pin"
+   },
+   "deltoid-ligament": {
+    "name": "Deltoid Ligament",
+    "hint": "takhne ke andar ki mazboot chauri patti · paon ko bahar mudne se rokti hai · MARKER pin"
+   },
+   "atfl": {
+    "name": "ATFL",
+    "hint": "takhne ke bahar samne wali patti · moch (sprain) mein sab se pehle yehi phatti hai · MARKER pin"
+   },
+   "achilles-tendon": {
+    "name": "Achilles Tendon",
+    "hint": "airhi ke upar ki sab se moti tendon · pindli ko airhi se jodti hai"
+   },
+   "tibialis-posterior-tendon": {
+    "name": "Tibialis Posterior Tendon",
+    "hint": "andar wale takhne ke peeche se paon mein · arch ko uthaye rakhti hai"
+   },
+   "peroneal-tendons": {
+    "name": "Peroneal Tendons",
+    "hint": "bahar wale takhne ke peeche ki do tendons · paon ko bahar modti hain"
+   },
+   "flexor-hallucis-longus": {
+    "name": "Flexor Hallucis Longus",
+    "hint": "takhne ke peeche se angoothay tak · chalne mein dhakka deti hai"
+   },
+   "dorsalis-pedis-artery": {
+    "name": "Dorsalis Pedis Artery",
+    "hint": "paon ke upar ki artery · yahan nabz check hoti hai"
+   },
+   "tarsal-tunnel": {
+    "name": "Tarsal Tunnel",
+    "hint": "andar wale takhne ke peeche ki surang · tibial nerve yahan se guzarti hai · MARKER pin"
+   }
+  },
+  "tour": [
+   "talus",
+   "calcaneus",
+   "medial-malleolus",
+   "lateral-malleolus",
+   "deltoid-ligament",
+   "atfl",
+   "achilles-tendon",
+   "tibialis-posterior-tendon",
+   "peroneal-tendons",
+   "flexor-hallucis-longus",
+   "dorsalis-pedis-artery",
+   "tarsal-tunnel"
+  ]
+ },
+ "foot": {
+  "dir": "models-foot",
+  "files": {
+   "calcaneus-foot": [
+    "calcaneus.obj"
+   ],
+   "talus-foot": [
+    "talus.obj"
+   ],
+   "navicular": [
+    "navicular.obj"
+   ],
+   "cuboid": [
+    "cuboid.obj"
+   ],
+   "cuneiforms": [
+    "cuneiform-medial.obj",
+    "cuneiform-intermediate.obj",
+    "cuneiform-lateral.obj"
+   ],
+   "metatarsals": [
+    "metatarsal-1.obj",
+    "metatarsal-2.obj",
+    "metatarsal-3.obj",
+    "metatarsal-4.obj",
+    "metatarsal-5.obj"
+   ],
+   "phalanges-foot": [
+    "phalanx-big-proximal.obj",
+    "phalanx-big-distal.obj",
+    "phalanx-2-proximal.obj",
+    "phalanx-2-middle.obj",
+    "phalanx-2-distal.obj",
+    "phalanx-3-proximal.obj",
+    "phalanx-3-middle.obj",
+    "phalanx-3-distal.obj",
+    "phalanx-4-proximal.obj",
+    "phalanx-4-middle.obj",
+    "phalanx-4-distal.obj",
+    "phalanx-5-proximal.obj",
+    "phalanx-5-middle.obj",
+    "phalanx-5-distal.obj"
+   ],
+   "sesamoids-foot": [
+    "sesamoid-1.obj",
+    "sesamoid-2.obj"
+   ]
+  },
+  "flip": false,
+  "explodeF": 0.07,
+  "fit": 1.1,
+  "markers": {
+   "pos": {
+    "plantar-fascia": [
+     -92,
+     -118,
+     -64
+    ],
+    "first-metatarsal": [
+     -90,
+     -168,
+     -40
+    ],
+    "fifth-metatarsal-base": [
+     -118,
+     -96,
+     -48
+    ],
+    "medial-longitudinal-arch": [
+     -64,
+     -122,
+     -40
+    ]
+   },
+   "parent": {
+    "plantar-fascia": "calcaneus-foot",
+    "first-metatarsal": "metatarsals",
+    "fifth-metatarsal-base": "metatarsals",
+    "medial-longitudinal-arch": "navicular"
+   },
+   "radius": 6,
+   "baseColor": 9077106
+  },
+  "info": {
+   "calcaneus-foot": {
+    "name": "Calcaneus",
+    "hint": "airhi ki haddi · chalne mein sab se pehle zameen ko yehi lagti hai"
+   },
+   "talus-foot": {
+    "name": "Talus",
+    "hint": "takhne ke neeche ki haddi · taang ka wazan paon mein bantti hai"
+   },
+   "navicular": {
+    "name": "Navicular",
+    "hint": "paon ke andar darmiyan ki kashti jaisi haddi · arch ki kunji"
+   },
+   "cuboid": {
+    "name": "Cuboid",
+    "hint": "paon ke bahar darmiyan ki chaukor haddi · bahar wale arch ko sahara deti hai"
+   },
+   "cuneiforms": {
+    "name": "Cuneiform Bones",
+    "hint": "paon ke darmiyan teen chhoti phaana jaisi haddiyan · arch ko ungliyon se jodti hain"
+   },
+   "metatarsals": {
+    "name": "Metatarsals",
+    "hint": "paon ke agle hisse ki paanch lambi haddiyan · ungliyon se pehle"
+   },
+   "phalanges-foot": {
+    "name": "Phalanges",
+    "hint": "paon ki ungliyon ki haddiyan · angoothay mein do, baqi mein teen teen"
+   },
+   "plantar-fascia": {
+    "name": "Plantar Fascia",
+    "hint": "talwe ki mazboot patti · airhi se ungliyon tak, arch ko bandhe rakhti hai · MARKER pin"
+   },
+   "first-metatarsal": {
+    "name": "First Metatarsal",
+    "hint": "angoothay ke peeche ki moti haddi · sab se zyada wazan uthati hai · MARKER pin"
+   },
+   "fifth-metatarsal-base": {
+    "name": "Fifth Metatarsal Base",
+    "hint": "paon ke bahar chhoti ungli ke peeche ka ubhaar · moch mein toot sakta hai · MARKER pin"
+   },
+   "sesamoids-foot": {
+    "name": "Sesamoid Bones",
+    "hint": "angoothay ke jod ke neeche do chhoti haddiyan · tendon ke andar"
+   },
+   "medial-longitudinal-arch": {
+    "name": "Medial Longitudinal Arch",
+    "hint": "paon ke andar wala mehrab · spring ki tarah jhatka bardasht karta hai · MARKER pin"
+   }
+  },
+  "tour": [
+   "calcaneus-foot",
+   "talus-foot",
+   "navicular",
+   "cuboid",
+   "cuneiforms",
+   "metatarsals",
+   "phalanges-foot",
+   "plantar-fascia",
+   "first-metatarsal",
+   "fifth-metatarsal-base",
+   "sesamoids-foot",
+   "medial-longitudinal-arch"
   ]
  }
 };

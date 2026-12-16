@@ -168,9 +168,49 @@
         'It has 1 bone, 7 muscles, 1 artery and 3 landmarks — 12 structures in all.'
       ],
       urdu: 'Raan kulhe se ghutne tak ka hissa hai, is mein sab se lambi haddi femur hai.'
+    },
+    knee: {
+      title: 'Knee',
+      lines: [
+        'The knee is the joint between your thigh and your leg.',
+        'The round ends of the femur roll on the flat top of the tibia.',
+        'In front sits the patella — the kneecap. Inside, the ACL and PCL straps and the meniscus cushions keep the joint steady.',
+        'It has 12 structures in all. The straps and cushions are shown with yellow marker pins.'
+      ],
+      urdu: 'Ghutna raan aur pindli ke darmiyan ka jor hai.'
+    },
+    leg: {
+      title: 'Leg',
+      lines: [
+        'The leg is the part from the knee to the ankle.',
+        'It has two bones — the thick tibia inside, which carries your weight, and the thin fibula outside.',
+        'The calf muscles at the back push you up on tiptoe; the front muscle lifts your foot.',
+        'It has 2 bones, 5 muscles, 1 artery and 4 landmarks — 12 structures in all.'
+      ],
+      urdu: 'Pindli ghutne se takhne tak ka hissa hai, is mein tibia aur fibula haddiyan hain.'
+    },
+    ankle: {
+      title: 'Ankle',
+      lines: [
+        'The ankle joins your leg to your foot.',
+        'The talus sits in a socket made by the tibia and fibula — the two bumps you feel on each side.',
+        'Behind it, the Achilles tendon joins your calf to your heel. It is the thickest tendon in the body.',
+        'It has 12 structures in all. The side straps are shown with yellow marker pins.'
+      ],
+      urdu: 'Takhna taang ko paon se jodta hai.'
+    },
+    foot: {
+      title: 'Foot',
+      lines: [
+        'Your foot has 26 bones — heel, ankle bones, the arch, five metatarsals and the toes.',
+        'The arch on the inner side works like a spring with every step.',
+        'The big toe gives the final push when you walk.',
+        'It has 12 structures in all. The arch and the band under the sole are shown with yellow marker pins.'
+      ],
+      urdu: 'Paon mein 26 haddiyan hain aur andar wala arch spring ki tarah kaam karta hai.'
     }
   };
-  var PART_ORDER = ['skull', 'hand', 'cage', 'heart', 'brain', 'nerves', 'muscles', 'arteries', 'shoulder', 'arm', 'elbow', 'forearm', 'wrist', 'hip', 'thigh'];
+  var PART_ORDER = ['skull', 'hand', 'cage', 'heart', 'brain', 'nerves', 'muscles', 'arteries', 'shoulder', 'arm', 'elbow', 'forearm', 'wrist', 'hip', 'thigh', 'knee', 'leg', 'ankle', 'foot'];
 
   // ---------- STRUCTURE explanations (beginner, 1–2 chhoti lines) ----------
   // key = part + ':' + structure id (SA_PART_INFO wala id)
@@ -368,7 +408,59 @@
     'thigh:femoral-artery': ['It is the main artery of the leg.', 'Its pulse is felt in the groin.'],
     'thigh:femoral-nerve': ['It supplies the front thigh muscles.', 'It carries the knee-jerk reflex.'],
     'thigh:femoral-triangle': ['It is a triangular area in the upper thigh.', 'The main nerve, artery and vein lie here.'],
-    'thigh:linea-aspera': ['It is a rough ridge behind the femur.', 'Many thigh muscles attach to it.']
+    'thigh:linea-aspera': ['It is a rough ridge behind the femur.', 'Many thigh muscles attach to it.'],
+    // ---- knee ----
+    'knee:femoral-condyles': ['They are the two round ends of the femur.', 'They roll on top of the tibia.'],
+    'knee:tibial-plateau': ['It is the flat top of the tibia.', 'The femur rests on this plateau.'],
+    'knee:patella': ['It is the kneecap in front of the knee.', 'It makes the thigh muscle pull stronger.'],
+    'knee:acl': ['It stops the tibia sliding forward.', 'It is often torn in sports injuries.'],
+    'knee:pcl': ['It stops the tibia sliding backward.', 'It is stronger than the ACL.'],
+    'knee:medial-meniscus': ['It is a C-shaped cushion in the knee.', 'It spreads weight across the joint.'],
+    'knee:lateral-meniscus': ['It is the outer cushion of the knee.', 'It is more circular and mobile.'],
+    'knee:mcl': ['It braces the inner side of the knee.', 'It stops the knee buckling inward.'],
+    'knee:lcl': ['It braces the outer side of the knee.', 'It attaches to the head of the fibula.'],
+    'knee:quadriceps-tendon': ['It connects the thigh muscle to the kneecap.', 'It is thick and strong.'],
+    'knee:patellar-ligament': ['It joins the kneecap to the tibia.', 'The knee-jerk reflex is tapped here.'],
+    'knee:popliteal-artery': ['It runs behind the knee.', 'It supplies blood to the lower leg.'],
+    // ---- leg ----
+    'leg:tibia': ['It is the thick inner bone of the leg.', 'It carries most of your weight.'],
+    'leg:fibula': ['It is the thin outer bone of the leg.', 'It mainly anchors muscles.'],
+    'leg:fibular-head': ['It is the bump below the outer knee.', 'A nerve winds around its neck.'],
+    'leg:common-peroneal-nerve': ['It winds around the neck of the fibula.', 'It lifts the foot when you walk.'],
+    'leg:gastrocnemius': ['It makes the upper bulge of the calf.', 'It helps you stand on tiptoe.'],
+    'leg:soleus': ['It lies deep under the calf muscle.', 'It pumps blood back up the leg.'],
+    'leg:tibialis-anterior': ['It runs down the front of the shin.', 'It lifts the front of the foot.'],
+    'leg:tibialis-posterior': ['It lies deep in the calf.', 'It supports the arch of the foot.'],
+    'leg:fibularis-longus': ['It runs down the outer leg.', 'It turns the sole of the foot outward.'],
+    'leg:anterior-tibial-artery': ['It runs down the front of the leg.', 'It becomes the pulse on top of the foot.'],
+    'leg:deep-peroneal-nerve': ['It supplies the front leg muscles.', 'It gives feeling between the first two toes.'],
+    'leg:leg-compartments': ['The leg has four tight muscle compartments.', 'Swelling inside raises pressure fast.'],
+    // ---- ankle ----
+    'ankle:talus': ['It sits between the leg and the foot.', 'No muscle attaches to it.'],
+    'ankle:calcaneus': ['It is the heel bone, the largest foot bone.', 'The Achilles tendon attaches to it.'],
+    'ankle:medial-malleolus': ['It is the bump on the inner ankle.', 'It is the lower end of the tibia.'],
+    'ankle:lateral-malleolus': ['It is the bump on the outer ankle.', 'It is the lower end of the fibula.'],
+    'ankle:deltoid-ligament': ['It is the strong ligament of the inner ankle.', 'It stops the foot rolling outward.'],
+    'ankle:atfl': ['It is a ligament on the outer ankle.', 'It is the first to tear in a sprain.'],
+    'ankle:achilles-tendon': ['It is the thickest tendon in the body.', 'It joins the calf to the heel.'],
+    'ankle:tibialis-posterior-tendon': ['It curves behind the inner ankle.', 'It holds up the arch of the foot.'],
+    'ankle:peroneal-tendons': ['Two tendons pass behind the outer ankle.', 'They turn the foot outward.'],
+    'ankle:flexor-hallucis-longus': ['It bends the big toe.', 'It helps push off when walking.'],
+    'ankle:dorsalis-pedis-artery': ['It runs on top of the foot.', 'Its pulse shows blood flow to the foot.'],
+    'ankle:tarsal-tunnel': ['It is a tunnel behind the inner ankle.', 'The tibial nerve passes through it.'],
+    // ---- foot ----
+    'foot:calcaneus-foot': ['It is the heel bone.', 'It strikes the ground first when walking.'],
+    'foot:talus-foot': ['It carries weight from leg to foot.', 'It sits on top of the heel bone.'],
+    'foot:navicular': ['It is a boat-shaped bone of the inner foot.', 'It is key to the foot arch.'],
+    'foot:cuboid': ['It is a cube-shaped bone of the outer foot.', 'It supports the outer arch.'],
+    'foot:cuneiforms': ['Three wedge-shaped bones sit mid-foot.', 'They join the arch to the toes.'],
+    'foot:metatarsals': ['Five long bones form the front of the foot.', 'They connect the arch to the toes.'],
+    'foot:phalanges-foot': ['These are the toe bones.', 'The big toe has two, others have three.'],
+    'foot:plantar-fascia': ['It is a strong band under the foot.', 'It supports the arch like a bowstring.'],
+    'foot:first-metatarsal': ['It is the thick bone behind the big toe.', 'It carries the most weight in push-off.'],
+    'foot:fifth-metatarsal-base': ['It is the bump on the outer foot.', 'It can break when the ankle twists.'],
+    'foot:sesamoids-foot': ['Two small bones sit under the big toe joint.', 'They act like pulleys for tendons.'],
+    'foot:medial-longitudinal-arch': ['It is the curved arch of the inner foot.', 'It works like a spring when you walk.']
   };
 
   // Pattern wale structures (phalanges, ribs, thoracic) — har ek ke liye
@@ -448,7 +540,11 @@
     forearm: ['forearm', 'kohni se kalai', 'kohni se kalai tak', 'bazoo ka neeche wala hissa', 'baazu ka neeche wala hissa', 'kalai se kohni wala hissa'],
     wrist: ['wrist', 'kalai', 'kalai ka jor', 'wrist joint', 'kalai ki haddiyan'],
     hip: ['hip', 'kulha', 'kulhay', 'kulhe', 'hip joint', 'kulhe ka jor', 'pelvis'],
-    thigh: ['thigh', 'raan', 'ran', 'raan ki haddi', 'femur wali jagah']
+    thigh: ['thigh', 'raan', 'ran', 'raan ki haddi', 'femur wali jagah'],
+    knee: ['knee', 'ghutna', 'ghutne', 'ghutnay', 'knee joint', 'ghutne ka jor'],
+    leg: ['leg', 'pindli', 'taang', 'tang', 'pindli ki haddi wali jagah', 'lower leg'],
+    ankle: ['ankle', 'takhna', 'takhne', 'takhnay', 'ankle joint', 'takhne ka jor'],
+    foot: ['foot', 'paon', 'paun', 'pair', 'foot bones', 'paon ki haddiyan']
   };
   // kuch khaas structures ke aam naam
   var STRUCT_ALIASES = [
@@ -517,7 +613,64 @@
     ['femoral nerve', 'thigh', 'femoral-nerve'],
     ['femoral triangle', 'thigh', 'femoral-triangle'],
     ['navy', 'thigh', 'femoral-triangle'],
-    ['vastus lateralis', 'thigh', 'vastus-lateralis']
+    ['vastus lateralis', 'thigh', 'vastus-lateralis'],
+    ['patella', 'knee', 'patella'],
+    ['kneecap', 'knee', 'patella'],
+    ['ghutne ki haddi', 'knee', 'patella'],
+    ['acl', 'knee', 'acl'],
+    ['pcl', 'knee', 'pcl'],
+    ['mcl', 'knee', 'mcl'],
+    ['lcl', 'knee', 'lcl'],
+    ['meniscus', 'knee', 'medial-meniscus'],
+    ['ghutne ki gaddi', 'knee', 'medial-meniscus'],
+    ['popliteal artery', 'knee', 'popliteal-artery'],
+    ['patellar ligament', 'knee', 'patellar-ligament'],
+    ['tibia', 'leg', 'tibia'],
+    ['shin', 'leg', 'tibia'],
+    ['pindli ki haddi', 'leg', 'tibia'],
+    ['fibula', 'leg', 'fibula'],
+    ['foot drop', 'leg', 'common-peroneal-nerve'],
+    ['paon girna', 'leg', 'common-peroneal-nerve'],
+    ['gastrocnemius', 'leg', 'gastrocnemius'],
+    ['soleus', 'leg', 'soleus'],
+    ['second heart', 'leg', 'soleus'],
+    ['calf pump', 'leg', 'soleus'],
+    ['tibialis anterior', 'leg', 'tibialis-anterior'],
+    ['shin splints', 'leg', 'tibialis-anterior'],
+    ['compartment syndrome', 'leg', 'leg-compartments'],
+    ['fasciotomy', 'leg', 'leg-compartments'],
+    ['talus', 'ankle', 'talus'],
+    ['calcaneus', 'ankle', 'calcaneus'],
+    ['airhi', 'ankle', 'calcaneus'],
+    ['heel', 'ankle', 'calcaneus'],
+    ['achilles', 'ankle', 'achilles-tendon'],
+    ['airhi ki tendon', 'ankle', 'achilles-tendon'],
+    ['atfl', 'ankle', 'atfl'],
+    ['moch', 'ankle', 'atfl'],
+    ['sprain', 'ankle', 'atfl'],
+    ['takhne ki moch', 'ankle', 'atfl'],
+    ['deltoid ligament', 'ankle', 'deltoid-ligament'],
+    ['medial malleolus', 'ankle', 'medial-malleolus'],
+    ['lateral malleolus', 'ankle', 'lateral-malleolus'],
+    ['dorsalis pedis', 'ankle', 'dorsalis-pedis-artery'],
+    ['paon ki nabz', 'ankle', 'dorsalis-pedis-artery'],
+    ['tarsal tunnel', 'ankle', 'tarsal-tunnel'],
+    ['navicular', 'foot', 'navicular'],
+    ['cuboid', 'foot', 'cuboid'],
+    ['cuneiform', 'foot', 'cuneiforms'],
+    ['metatarsal', 'foot', 'metatarsals'],
+    ['march fracture', 'foot', 'metatarsals'],
+    ['plantar fascia', 'foot', 'plantar-fascia'],
+    ['plantar fasciitis', 'foot', 'plantar-fascia'],
+    ['talwa', 'foot', 'plantar-fascia'],
+    ['arch', 'foot', 'medial-longitudinal-arch'],
+    ['flat foot', 'foot', 'medial-longitudinal-arch'],
+    ['chapta paon', 'foot', 'medial-longitudinal-arch'],
+    ['bunion', 'foot', 'first-metatarsal'],
+    ['hallux valgus', 'foot', 'first-metatarsal'],
+    ['jones fracture', 'foot', 'fifth-metatarsal-base'],
+    ['sesamoid', 'foot', 'sesamoids-foot'],
+    ['ungliyan paon', 'foot', 'phalanges-foot']
   ];
 
   // ---------- label data (app3d.js se; na mile to data.js fallback) ----------

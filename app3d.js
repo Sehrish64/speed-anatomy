@@ -515,6 +515,26 @@ window.addEventListener('sa:demo', function (e) {
       'femur-shaft': 0xf6f0e0, 'rectus-femoris': 0xa83a30,
       'vastus-lateralis': 0x9a362c, 'sartorius': 0xb04438,
       'biceps-femoris': 0x7e2a22, 'femoral-artery': 0xc23a2e } },
+    // knee: haddiyan ivory shades, quadriceps laal, popliteal artery roshan.
+    knee: { base: 0xf6f0e0, rough: 0.62, map: {
+      'femur-distal': 0xf6f0e0, 'tibia-proximal': 0xefe3c8,
+      'fibula-proximal': 0xe8dcc0, 'quadriceps': 0xa83a30,
+      'patella': 0xf2e8d2, 'popliteal-artery': 0xc23a2e } },
+    // leg: haddiyan ivory, pindli muscles gehre laal, artery roshan.
+    leg: { base: 0x8f2f27, rough: 0.62, map: {
+      'tibia': 0xf6f0e0, 'fibula': 0xefe3c8, 'gastrocnemius': 0xa83a30,
+      'soleus': 0x8f2f27, 'tibialis-anterior': 0x9a362c,
+      'anterior-tibial-artery': 0xc23a2e } },
+    // ankle: haddiyan ivory, Achilles tan, tendons laal-bhoore, artery roshan.
+    ankle: { base: 0xf6f0e0, rough: 0.62, map: {
+      'tibia-distal': 0xf6f0e0, 'fibula-distal': 0xefe3c8, 'talus': 0xf2e8d2,
+      'calcaneus': 0xe8dcc0, 'achilles-tendon': 0xd6c2a0,
+      'tibialis-posterior-tendon': 0x9a362c, 'peroneal-tendons': 0x84302a,
+      'flexor-hallucis-longus': 0x8f2f27, 'dorsalis-pedis-artery': 0xc23a2e } },
+    // foot: saari haddiyan ivory shades.
+    foot: { base: 0xf6f0e0, rough: 0.62, map: {
+      'calcaneus-foot': 0xe8dcc0, 'talus-foot': 0xf2e8d2,
+      'cuboid': 0xefe3c8, 'metatarsals': 0xefe3c8, 'sesamoids-foot': 0xe8dcc0 } },
     // nerves ka __ctx = brainstem + cerebellum — dimagh ke neeche wale
     // rang (gulaabi-bhoora); peele markers is par baithte hain.
     nerves: { base: 0xcf9a80, rough: 0.6, map: {} }
@@ -873,7 +893,7 @@ window.addEventListener('sa:demo', function (e) {
       requestAnimationFrame(heroLoop);
       // baqi parts panel order mein peeche se tayyar rakho — pehla click
       // foran swap kare, aur pehla paint in ki wajah se slow na ho.
-      const order = ['hand', 'cage', 'heart', 'brain', 'nerves', 'muscles', 'arteries', 'shoulder', 'arm', 'elbow', 'forearm', 'wrist', 'hip', 'thigh'];
+      const order = ['hand', 'cage', 'heart', 'brain', 'nerves', 'muscles', 'arteries', 'shoulder', 'arm', 'elbow', 'forearm', 'wrist', 'hip', 'thigh', 'knee', 'leg', 'ankle', 'foot'];
       order.forEach(function (k, i) {
         setTimeout(function () { preloadSection(HERO_PARTS[k].dir); }, 800 + i * 500);
         setTimeout(function () { loadPart(k); }, 2400 + i * 700);
